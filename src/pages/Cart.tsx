@@ -1,3 +1,4 @@
+import { getCartLineImage } from "@/lib/cartLineImage";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Loader2, ShoppingBag, Trash2 } from "lucide-react";
@@ -91,7 +92,7 @@ const CartPage = () => {
               <ul className="space-y-3">
                 {items.map((item) => {
                   const { node } = item.product;
-                  const image = node?.images?.edges?.[0]?.node;
+                  const image = getCartLineImage(item);
                   const unitPrice = parseFloat(item.price.amount);
                   const freeQty = getFreeQtyForItem(item, items, flash);
                   const lineTotal = unitPrice * (item.quantity - freeQty);

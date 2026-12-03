@@ -1,3 +1,4 @@
+import { getCartLineImage } from "@/lib/cartLineImage";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ function CartLineItem({
   onIncrease: () => void;
 }) {
   const { node } = item.product;
-  const image = node.images?.edges?.[0]?.node;
+  const image = getCartLineImage(item);
   const unitPrice = parseFloat(item.price.amount);
   const lineTotal = unitPrice * (item.quantity - freeQty);
   const optionsLabel = formatOptions(item);
