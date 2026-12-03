@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { useFlashDeal } from "@/hooks/useFlashDeal";
+
+/** Holly sprig on the deal badge: "a" = three short spiky leaves, "b" = two long leaves. */
+const HOLLY_STYLE: "a" | "b" = "b";
 import { FLASH_DEAL, FLASH_NOUN, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
 
 function PetLink() {
@@ -29,7 +32,8 @@ export function FlashDealBar() {
     <div className="flash-deal-bar relative w-full" role="region" aria-label="Flash deal">
       <div className="container flex flex-col items-center justify-center gap-1.5 py-2.5 text-center sm:flex-row sm:gap-4">
         <span className="relative shrink-0">
-        <svg aria-hidden="true" viewBox="-22 -22 44 44" className="pointer-events-none absolute -left-7 -top-3 z-10 h-9 w-9 -rotate-45 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] sm:-left-8 sm:-top-3 sm:h-10 sm:w-10">
+        {HOLLY_STYLE === "a" ? (
+        <svg aria-hidden="true" viewBox="-22 -22 44 44" className="pointer-events-none absolute -left-7 -top-3 z-10 h-9 w-9 -rotate-[15deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] sm:-left-8 sm:-top-3 sm:h-10 sm:w-10">
           <defs>
             <linearGradient id="hollyLeaf" x1="0" y1="-6" x2="0" y2="6" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#3f9a4f" />
@@ -52,6 +56,34 @@ export function FlashDealBar() {
           <circle cx="1.8" cy="-2.8" r="0.85" fill="#fff" opacity="0.75" />
           <circle cx="-0.8" cy="1.8" r="0.9" fill="#fff" opacity="0.75" />
         </svg>
+        ) : (
+        <svg aria-hidden="true" viewBox="-24 -24 48 48" className="pointer-events-none absolute -left-7 -top-2 z-10 h-10 w-10 -rotate-[15deg] drop-shadow-[0_1.5px_1.5px_rgba(0,0,0,0.4)] sm:-left-8 sm:-top-3 sm:h-11 sm:w-11">
+          <defs>
+            <linearGradient id="hollyLeafB" x1="0" y1="-7" x2="0" y2="7" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#2f7d3c" />
+              <stop offset="0.48" stopColor="#14522a" />
+              <stop offset="0.52" stopColor="#0f4523" />
+              <stop offset="1" stopColor="#06290f" />
+            </linearGradient>
+            <radialGradient id="hollyBerryB" cx="0.38" cy="0.32" r="0.8">
+              <stop offset="0" stopColor="#ff8a80" />
+              <stop offset="0.35" stopColor="#e0242f" />
+              <stop offset="1" stopColor="#6b0710" />
+            </radialGradient>
+          </defs>
+          <g transform="rotate(-150)"><path d="M0 0 C3 -4 7 -3.5 8 -6 C9.5 -3.6 12 -5 13 -7.5 C14.5 -4.5 17 -5.5 19 -7 C19 -4 22 -3 26 0 C22 3 19 4 19 7 C17 5.5 14.5 4.5 13 7.5 C12 5 9.5 3.6 8 6 C7 3.5 3 4 0 0 Z" fill="url(#hollyLeafB)" stroke="#041d0a" strokeWidth="0.5" /><path d="M1 0 Q13 -0.8 25 0" stroke="#8fc58a" strokeWidth="0.6" fill="none" opacity="0.7" /></g>
+          <g transform="rotate(-30)"><path d="M0 0 C3 -4 7 -3.5 8 -6 C9.5 -3.6 12 -5 13 -7.5 C14.5 -4.5 17 -5.5 19 -7 C19 -4 22 -3 26 0 C22 3 19 4 19 7 C17 5.5 14.5 4.5 13 7.5 C12 5 9.5 3.6 8 6 C7 3.5 3 4 0 0 Z" fill="url(#hollyLeafB)" stroke="#041d0a" strokeWidth="0.5" /><path d="M1 0 Q13 -0.8 25 0" stroke="#8fc58a" strokeWidth="0.6" fill="none" opacity="0.7" /></g>
+          <circle cx="-3" cy="2" r="3.6" fill="url(#hollyBerryB)" />
+          <circle cx="3" cy="2.4" r="3.4" fill="url(#hollyBerryB)" />
+          <circle cx="0" cy="-2.6" r="3.5" fill="url(#hollyBerryB)" />
+          <circle cx="0" cy="7" r="3.2" fill="url(#hollyBerryB)" />
+          <circle cx="-4" cy="0.8" r="1" fill="#fff" opacity="0.8" />
+          <circle cx="2" cy="1.2" r="0.9" fill="#fff" opacity="0.8" />
+          <circle cx="-1" cy="-3.8" r="1" fill="#fff" opacity="0.8" />
+          <circle cx="-1" cy="5.9" r="0.9" fill="#fff" opacity="0.8" />
+          <circle cx="0" cy="-5.6" r="0.5" fill="#3b1a0a" />
+        </svg>
+        )}
         <span className="flash-deal-badge shrink-0 rounded-full bg-[hsl(var(--flash-deal-foreground))] px-2.5 py-1 text-[10px] font-extrabold leading-none tracking-[0.12em] text-[hsl(var(--flash-deal))] sm:text-xs">
           HOLIDAY FLASH DEAL
         </span>
