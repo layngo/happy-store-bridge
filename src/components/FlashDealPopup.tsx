@@ -93,7 +93,7 @@ export function FlashDealPopup() {
               <br />
             </>
           ) : null}
-          <span className="whitespace-nowrap">{variants.length > 1 ? "claim" : "Claim"} your free {FLASH_NOUN}{variants.length > 1 ? "" : " Below"}!</span>
+          <span className="whitespace-nowrap">{variants.length > 1 ? `claim your free ${FLASH_NOUN}!` : `Claim Your Free ${FLASH_NOUN} Below!`}</span>
         </DialogDescription>
 
         <div className="mx-auto aspect-square w-48 overflow-hidden rounded-xl bg-muted">
