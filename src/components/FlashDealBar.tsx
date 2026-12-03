@@ -19,7 +19,7 @@ export function FlashDealBar() {
   else if (unlocked) copy = <>Unlocked! Pick your free <PetLink />.</>;
   else if (paidCount === 0)
     copy = FLASH_DEAL.adjective ? (
-      <>Buy 3 or more items and get a FREE {FLASH_DEAL.adjective} <PetLink />!</>
+      <>Buy 3+ items and get a free {FLASH_DEAL.adjective} <PetLink />!</>
     ) : (
       <>Buy any 3 items and a <PetLink /> is free.</>
     );
