@@ -26,7 +26,7 @@ export function FlashDealBar() {
     ) : (
       <>Buy any 3 items and a <PetLink /> is free.</>
     );
-  else copy = <>Add {remaining} more item{remaining === 1 ? "" : "s"} and a <PetLink /> is free.</>;
+  else copy = <>Add {remaining} more item{remaining === 1 ? "" : "s"} and a {FLASH_DEAL.adjective ? `${FLASH_DEAL.adjective} ` : ""}<PetLink /> is free.</>;
 
   return (
     <div className="flash-deal-bar relative w-full" role="region" aria-label="Flash deal">
