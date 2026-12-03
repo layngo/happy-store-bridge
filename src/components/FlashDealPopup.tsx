@@ -93,13 +93,14 @@ export function FlashDealPopup() {
               <br />
             </>
           ) : null}
-          <span className="whitespace-nowrap">{variants.length > 1 ? `claim your free ${FLASH_NOUN}!` : `Claim Your Free ${FLASH_NOUN} Below!`}</span>
+          <span className="whitespace-nowrap">{variants.length > 1 ? `claim your free ${FLASH_NOUN}!` : `Claim Your Free ${FLASH_DEAL.adjective ? FLASH_DEAL.adjective[0].toUpperCase() + FLASH_DEAL.adjective.slice(1) + " " : ""}${FLASH_NOUN} Below!`}</span>
         </DialogDescription>
 
         <div className="mx-auto aspect-square w-48 overflow-hidden rounded-xl bg-muted">
           {image ? <img src={image} alt={FLASH_PET_TITLE} className="h-full w-full object-contain" /> : null}
         </div>
 
+        {variants.length > 1 ? (
         <Link
           to={FLASH_PET_URL}
           onClick={() => setOpen(false)}
@@ -107,6 +108,7 @@ export function FlashDealPopup() {
         >
           {FLASH_PET_TITLE}
         </Link>
+        ) : null}
 
         {variants.length > 1 ? (
           <div className="flex flex-wrap justify-center gap-2" role="radiogroup" aria-label="Color">
