@@ -136,7 +136,7 @@ export function FlashDealPopup() {
         </p>
 
         <Button className="h-12 w-full rounded-full text-base font-semibold" onClick={handleClaim} disabled={claiming}>
-          Claim Your Free {FLASH_NOUN === "pet bed" ? "Pet Bed" : FLASH_NOUN}
+          Click Here to Claim Your Free {FLASH_NOUN === "pet bed" ? "Pet Bed" : FLASH_NOUN}
         </Button>
         <Button
           type="button"
