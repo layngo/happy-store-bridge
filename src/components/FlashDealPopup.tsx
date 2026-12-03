@@ -83,7 +83,8 @@ export function FlashDealPopup() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="z-[200] max-w-md rounded-2xl p-6 sm:p-8">
         <DialogTitle className="brand-display text-center text-2xl leading-tight sm:text-3xl">
-          Congrats! You won a free {FLASH_NOUN}
+          Congrats!<br />
+          <span className="whitespace-nowrap">You won a free {FLASH_NOUN}</span>
         </DialogTitle>
         <DialogDescription className="text-center text-lg font-semibold leading-snug text-foreground sm:text-xl">
           {variants.length > 1 ? (
