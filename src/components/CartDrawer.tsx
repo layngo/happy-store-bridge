@@ -18,7 +18,7 @@ import { beginCheckout, viewCart } from "@/lib/analytics";
 import { cartItemsToAnalyticsItems } from "@/lib/analyticsItems";
 import { cn } from "@/lib/utils";
 import { normalizeOptionValueLabel } from "@/lib/displayOptionValue";
-import { FLASH_PET_CODE, getFlashDealState, getFreeQtyForItem } from "@/lib/flashDeal";
+import { FLASH_NOUN, FLASH_PET_CODE, getFlashDealState, getFreeQtyForItem } from "@/lib/flashDeal";
 import { GiftMessageOption } from "@/components/GiftMessageOption";
 
 function formatOptions(item: CartItem) {
@@ -226,7 +226,7 @@ export const CartDrawer = ({ triggerClassName }: { triggerClassName?: string }) 
               <div className="cart-drawer__footer flex-shrink-0 border-t border-black/[0.06] bg-white px-5 py-5">
                 {flash.savings > 0 ? (
                   <div className="mb-2 flex items-baseline justify-between gap-4 text-sm font-medium text-[hsl(var(--flash-deal-ink))]">
-                    <span>Flash deal · free pet bed</span>
+                    <span>Flash deal · free {FLASH_NOUN}</span>
                     <span>−${flash.savings.toFixed(2)}</span>
                   </div>
                 ) : null}

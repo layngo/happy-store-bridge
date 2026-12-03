@@ -9,7 +9,7 @@ import { PageSeo } from "@/components/PageSeo";
 import { useCartStore, type CartItem } from "@/stores/cartStore";
 import { navigateToCheckout } from "@/lib/navigateToCheckout";
 import { normalizeOptionValueLabel } from "@/lib/displayOptionValue";
-import { FLASH_PET_CODE, getFlashDealState, getFreeQtyForItem } from "@/lib/flashDeal";
+import { FLASH_NOUN, FLASH_PET_CODE, getFlashDealState, getFreeQtyForItem } from "@/lib/flashDeal";
 import { GiftMessageOption } from "@/components/GiftMessageOption";
 
 const formatOptions = (item: CartItem) => {
@@ -183,7 +183,7 @@ const CartPage = () => {
                 <h2 className="font-heading text-lg font-semibold text-foreground">Summary</h2>
                 {flash.savings > 0 ? (
                   <div className="mt-4 flex items-baseline justify-between text-sm font-medium text-[hsl(var(--flash-deal-ink))]">
-                    <span>Flash deal · free pet bed</span>
+                    <span>Flash deal · free {FLASH_NOUN}</span>
                     <span>−${flash.savings.toFixed(2)}</span>
                   </div>
                 ) : null}
@@ -195,7 +195,7 @@ const CartPage = () => {
                 </div>
                 {flash.unlocked ? (
                   <p className="mt-2 text-xs font-medium text-[hsl(var(--flash-deal-ink))]">
-                    Your free pet bed comes off automatically at checkout.
+                    Your free {FLASH_NOUN} comes off automatically at checkout.
                   </p>
                 ) : null}
                 <p className="mt-2 text-xs text-muted-foreground">

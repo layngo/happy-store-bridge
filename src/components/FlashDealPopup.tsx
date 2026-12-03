@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { useFlashDeal } from "@/hooks/useFlashDeal";
 import { fetchProductByHandle, type ShopifyProduct } from "@/lib/shopify";
-import { FLASH_PET_CODE, FLASH_PET_HANDLE, FLASH_PET_TITLE, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
+import { FLASH_DEAL, FLASH_NOUN, FLASH_PET_CODE, FLASH_PET_HANDLE, FLASH_PET_TITLE, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
 import { cn } from "@/lib/utils";
 
 async function copyCode() {
@@ -46,7 +46,9 @@ export function FlashDealPopup() {
     fetchProductByHandle(FLASH_PET_HANDLE).then(setProduct).catch(console.error);
   }, [open, product]);
 
-  const variants = product?.variants.edges.map((e) => e.node) ?? [];
+  const variants = (product?.variants.edges.map((e) => e.node) ?? []).filter(
+    (v) => !FLASH_DEAL.variantTitles || FLASH_DEAL.variantTitles.includes(v.title),
+  );
   const variant = variants[variantIdx];
   const image = variant?.image?.url ?? product?.images.edges[0]?.node.url;
 
@@ -70,7 +72,7 @@ export function FlashDealPopup() {
           selectedOptions: variant.selectedOptions,
         });
       }
-      toast.success("Free pet bed claimed", { description: "It comes off automatically at checkout." });
+      toast.success(`Free ${FLASH_NOUN} claimed`, { description: "It comes off automatically at checkout." });
       setOpen(false);
     } finally {
       setClaiming(false);
@@ -81,12 +83,16 @@ export function FlashDealPopup() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="z-[200] max-w-md rounded-2xl p-6 sm:p-8">
         <DialogTitle className="brand-display text-center text-2xl leading-tight sm:text-3xl">
-          Congrats! You won a free pet bed
+          Congrats! You won a free {FLASH_NOUN}
         </DialogTitle>
         <DialogDescription className="text-center text-lg font-semibold leading-snug text-foreground sm:text-xl">
-          Choose your color below and
-          <br />
-          <span className="whitespace-nowrap">claim your free pet bed!</span>
+          {variants.length > 1 ? (
+            <>
+              Choose your color below and
+              <br />
+            </>
+          ) : null}
+          <span className="whitespace-nowrap">{variants.length > 1 ? "claim" : "Claim"} your free {FLASH_NOUN}!</span>
         </DialogDescription>
 
         <div className="mx-auto aspect-square w-48 overflow-hidden rounded-xl bg-muted">
@@ -101,7 +107,7 @@ export function FlashDealPopup() {
           {FLASH_PET_TITLE}
         </Link>
 
-        {variants.length > 0 ? (
+        {variants.length > 1 ? (
           <div className="flex flex-wrap justify-center gap-2" role="radiogroup" aria-label="Color">
             {variants.map((v, i) => (
               <button
@@ -129,7 +135,7 @@ export function FlashDealPopup() {
         </p>
 
         <Button className="h-12 w-full rounded-full text-base font-semibold" onClick={handleClaim} disabled={claiming}>
-          Claim Your Free Pet Bed
+          Claim Your Free {FLASH_NOUN === "pet bed" ? "Pet Bed" : FLASH_NOUN}
         </Button>
         <Button
           type="button"

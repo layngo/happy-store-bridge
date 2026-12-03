@@ -1,5 +1,5 @@
 import { useFlashDeal } from "@/hooks/useFlashDeal";
-import { isFlashPetHandle } from "@/lib/flashDeal";
+import { FLASH_NOUN, isFlashPetHandle } from "@/lib/flashDeal";
 import { cn } from "@/lib/utils";
 
 /** Price display that applies flash-deal messaging on the Travel Dog Bed. */
@@ -35,7 +35,7 @@ export function FlashDealPrice({
     <span className="inline-flex flex-col items-start">
       <span className={className}>{price}</span>
       <span className={label}>
-        {freeApplied ? "Flash deal · 1 free pet bed per order" : "Flash deal · free with any 3 items"}
+        {freeApplied ? `Flash deal · 1 free ${FLASH_NOUN} per order` : "Flash deal · free with any 3 items"}
       </span>
     </span>
   );

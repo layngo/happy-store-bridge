@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { useFlashDeal } from "@/hooks/useFlashDeal";
-import { FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
+import { FLASH_NOUN, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
 
 function PetLink() {
   return (
     <Link to={FLASH_PET_URL} className="font-semibold underline underline-offset-2">
-      pet bed
+      {FLASH_NOUN}
     </Link>
   );
 }

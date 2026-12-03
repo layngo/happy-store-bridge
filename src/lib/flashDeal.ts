@@ -1,10 +1,44 @@
 import type { CartItem } from "@/lib/shopify";
 
-/** Sitewide flash deal: buy any 3 non-pet items, get one Travel Dog Bed free. */
-export const FLASH_PET_HANDLE = "lay-n-go-travel-dog-bed-44";
-export const FLASH_PET_CODE = "FLASH-PET";
+/**
+ * Sitewide flash deal: buy any 3 items, get one free gift item.
+ * To switch deals, change ACTIVE_FLASH_DEAL below ("nailspa" or "petBed").
+ */
+export interface FlashDealConfig {
+  handle: string;
+  title: string;
+  /** Short name used in copy, e.g. "pet bed". */
+  noun: string;
+  /** Only these variant titles are offered (null = all colors). */
+  variantTitles: string[] | null;
+  code: string;
+}
+
+export const FLASH_DEALS = {
+  petBed: {
+    handle: "lay-n-go-travel-dog-bed-44",
+    title: 'Lay-n-Go Travel Dog Bed (44")',
+    noun: "pet bed",
+    variantTitles: null,
+    code: "FLASH-PET",
+  },
+  nailspa: {
+    handle: "lay-n-go-nailspa-18",
+    title: 'Lay-n-Go NailSpa (18")',
+    noun: "NailSpa",
+    variantTitles: ["What a Doll"],
+    code: "FLASH-NAILSPA",
+  },
+} satisfies Record<string, FlashDealConfig>;
+
+export const ACTIVE_FLASH_DEAL: keyof typeof FLASH_DEALS = "nailspa";
+export const FLASH_DEAL: FlashDealConfig = FLASH_DEALS[ACTIVE_FLASH_DEAL];
+
+export const FLASH_PET_HANDLE = FLASH_DEAL.handle;
+export const FLASH_PET_CODE = FLASH_DEAL.code;
 export const FLASH_PET_URL = `/product/${FLASH_PET_HANDLE}`;
-export const FLASH_PET_TITLE = 'Lay-n-Go Travel Dog Bed (44")';
+export const FLASH_PET_TITLE = FLASH_DEAL.title;
+export const FLASH_NOUN = FLASH_DEAL.noun;
 export const FLASH_THRESHOLD = 3;
 
 export function isFlashPetHandle(handle: string | undefined | null): boolean {
@@ -12,7 +46,9 @@ export function isFlashPetHandle(handle: string | undefined | null): boolean {
 }
 
 export function isFlashPetItem(item: CartItem): boolean {
-  return isFlashPetHandle(item.product?.node?.handle);
+  if (!isFlashPetHandle(item.product?.node?.handle)) return false;
+  const allowed = FLASH_DEAL.variantTitles;
+  return !allowed || allowed.includes(item.variantTitle);
 }
 
 export interface FlashDealState {
