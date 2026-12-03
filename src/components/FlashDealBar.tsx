@@ -94,7 +94,7 @@ export function FlashDealBar() {
         </span>
       </div>
       <div
-        className="absolute inset-x-0 bottom-0 h-[8px] bg-[hsl(var(--flash-deal-foreground)/0.2)]"
+        className="absolute inset-x-0 bottom-0 h-[5px] bg-[hsl(var(--flash-deal-foreground)/0.2)]"
         aria-label={`${progress} of ${FLASH_THRESHOLD} items`}
       >
         <div
