@@ -12,6 +12,8 @@ export interface FlashDealConfig {
   /** Only these variant titles are offered (null = all colors). */
   variantTitles: string[] | null;
   code: string;
+  /** Optional color word for the opening bar copy, e.g. "pink". */
+  adjective?: string;
 }
 
 export const FLASH_DEALS = {
@@ -28,6 +30,7 @@ export const FLASH_DEALS = {
     noun: "NailSpa",
     variantTitles: ["What a Doll"],
     code: "FLASH-NAILSPA",
+    adjective: "pink",
   },
 } satisfies Record<string, FlashDealConfig>;
 

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useFlashDeal } from "@/hooks/useFlashDeal";
-import { FLASH_NOUN, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
+import { FLASH_DEAL, FLASH_NOUN, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
 
 function PetLink() {
   return (
@@ -17,7 +17,12 @@ export function FlashDealBar() {
   let copy: React.ReactNode;
   if (freeApplied) copy = <>Your <PetLink /> is free with this order.</>;
   else if (unlocked) copy = <>Unlocked! Pick your free <PetLink />.</>;
-  else if (paidCount === 0) copy = <>Buy any 3 items and a <PetLink /> is free.</>;
+  else if (paidCount === 0)
+    copy = FLASH_DEAL.adjective ? (
+      <>Buy any 3 items and get a {FLASH_DEAL.adjective} <PetLink /> free!</>
+    ) : (
+      <>Buy any 3 items and a <PetLink /> is free.</>
+    );
   else copy = <>Add {remaining} more item{remaining === 1 ? "" : "s"} and a <PetLink /> is free.</>;
 
   return (
