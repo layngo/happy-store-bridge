@@ -98,7 +98,7 @@ export function FlashDealBar() {
         aria-label={`${progress} of ${FLASH_THRESHOLD} items`}
       >
         <div
-          className="h-full bg-[hsl(var(--flash-deal-foreground))] transition-[width] duration-500"
+          className="h-full bg-gradient-to-r from-[#c9ccd1] via-[#e8eaed] to-[#b8bcc2] transition-[width] duration-500"
           style={{ width: `${(progress / FLASH_THRESHOLD) * 100}%` }}
         />
       </div>
