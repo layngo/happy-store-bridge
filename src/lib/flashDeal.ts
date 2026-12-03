@@ -39,7 +39,10 @@ export const FLASH_DEAL: FlashDealConfig = FLASH_DEALS[ACTIVE_FLASH_DEAL];
 
 export const FLASH_PET_HANDLE = FLASH_DEAL.handle;
 export const FLASH_PET_CODE = FLASH_DEAL.code;
-export const FLASH_PET_URL = `/product/${FLASH_PET_HANDLE}`;
+export const FLASH_PET_URL =
+  FLASH_DEAL.variantTitles?.length === 1
+    ? `/product/${FLASH_PET_HANDLE}?color=${encodeURIComponent(FLASH_DEAL.variantTitles[0])}`
+    : `/product/${FLASH_PET_HANDLE}`;
 export const FLASH_PET_TITLE = FLASH_DEAL.title;
 export const FLASH_NOUN = FLASH_DEAL.noun;
 export const FLASH_THRESHOLD = 3;

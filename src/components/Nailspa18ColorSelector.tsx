@@ -213,8 +213,19 @@ export function isNailspa18Product(handle: string): boolean {
   return handle === "lay-n-go-nailspa-18";
 }
 
-export function getNailspa18InitialSelection(product: ShopifyProduct["node"]): { variantIdx: number } | null {
+export function getNailspa18InitialSelection(
+  product: ShopifyProduct["node"],
+  preferredColor?: string | null,
+): { variantIdx: number } | null {
   if (!isNailspa18Product(product.handle)) return null;
+
+  if (preferredColor) {
+    const want = preferredColor.trim().toLowerCase();
+    const idx = product.variants.edges.findIndex(({ node }) =>
+      node.selectedOptions.some((o) => /color|colour/i.test(o.name) && o.value.trim().toLowerCase() === want),
+    );
+    if (idx >= 0) return { variantIdx: idx };
+  }
 
   for (const sw of NAILSPA_18_SWATCHES) {
     const idx = product.variants.edges.findIndex(({ node }) =>

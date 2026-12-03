@@ -1037,9 +1037,10 @@ const ProductDetail = () => {
 
   useEffect(() => {
     if (!product || !isNailspa18Product(product.handle)) return;
-    const init = getNailspa18InitialSelection(product);
+    const preferredColor = new URLSearchParams(location.search).get("color");
+    const init = getNailspa18InitialSelection(product, preferredColor);
     if (init) setSelectedVariantIdx(init.variantIdx);
-  }, [product?.id, product?.handle]);
+  }, [product?.id, product?.handle, location.search]);
 
   useEffect(() => {
     if (!product || product.handle.toLowerCase() !== "lay-n-go-lite-18") return;
