@@ -28,16 +28,29 @@ export function FlashDealBar() {
   return (
     <div className="flash-deal-bar relative w-full" role="region" aria-label="Flash deal">
       <div className="container flex flex-col items-center justify-center gap-1.5 py-2.5 text-center sm:flex-row sm:gap-4">
-        <span className="flex shrink-0 items-center gap-1.5">
-        <svg aria-hidden="true" viewBox="0 0 32 24" className="h-5 w-7 shrink-0 sm:h-6 sm:w-8">
-          <path d="M15 13 C11 6 5 4 1 6 C3 7 3 9 2 10 C4 10 5 12 4 14 C6 13 8 14 8 16 C10 14 13 14 15 13 Z" fill="#1f7a3a" stroke="#0f4d22" strokeWidth="0.8" />
-          <path d="M17 13 C21 6 27 4 31 6 C29 7 29 9 30 10 C28 10 27 12 28 14 C26 13 24 14 24 16 C22 14 19 14 17 13 Z" fill="#2a8f46" stroke="#0f4d22" strokeWidth="0.8" />
-          <circle cx="13" cy="16" r="3" fill="#d4202c" />
-          <circle cx="19" cy="16" r="3" fill="#d4202c" />
-          <circle cx="16" cy="19.5" r="3" fill="#b8121e" />
-          <circle cx="12.2" cy="15.1" r="0.9" fill="#fff" opacity="0.7" />
-          <circle cx="18.2" cy="15.1" r="0.9" fill="#fff" opacity="0.7" />
-          <circle cx="15.2" cy="18.6" r="0.9" fill="#fff" opacity="0.7" />
+        <span className="relative shrink-0">
+        <svg aria-hidden="true" viewBox="-22 -22 44 44" className="pointer-events-none absolute -left-7 -top-3 z-10 h-9 w-9 -rotate-45 drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] sm:-left-8 sm:-top-3 sm:h-10 sm:w-10">
+          <defs>
+            <linearGradient id="hollyLeaf" x1="0" y1="-6" x2="0" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#3f9a4f" />
+              <stop offset="0.5" stopColor="#1e6b30" />
+              <stop offset="1" stopColor="#0d3f1b" />
+            </linearGradient>
+            <radialGradient id="hollyBerry" cx="0.35" cy="0.3" r="0.75">
+              <stop offset="0" stopColor="#ff6b6b" />
+              <stop offset="0.45" stopColor="#d31f2a" />
+              <stop offset="1" stopColor="#7a0a12" />
+            </radialGradient>
+          </defs>
+          <g transform="rotate(200)"><path d="M0 0 L3 -3 L5 -2 L7 -5 L9 -3.5 L11 -6 L13 -4 L15 -6 L16.5 -3.5 L20 -4 L18 0 L20 4 L16.5 3.5 L15 6 L13 4 L11 6 L9 3.5 L7 5 L5 2 L3 3 Z" fill="url(#hollyLeaf)" stroke="#0a3315" strokeWidth="0.6" strokeLinejoin="round" /><path d="M1 0 Q10 -0.6 18 0" stroke="#a8d5a0" strokeWidth="0.7" fill="none" opacity="0.8" /></g>
+          <g transform="rotate(-20)"><path d="M0 0 L3 -3 L5 -2 L7 -5 L9 -3.5 L11 -6 L13 -4 L15 -6 L16.5 -3.5 L20 -4 L18 0 L20 4 L16.5 3.5 L15 6 L13 4 L11 6 L9 3.5 L7 5 L5 2 L3 3 Z" fill="url(#hollyLeaf)" stroke="#0a3315" strokeWidth="0.6" strokeLinejoin="round" /><path d="M1 0 Q10 -0.6 18 0" stroke="#a8d5a0" strokeWidth="0.7" fill="none" opacity="0.8" /></g>
+          <g transform="rotate(90)"><path d="M0 0 L3 -3 L5 -2 L7 -5 L9 -3.5 L11 -6 L13 -4 L15 -6 L16.5 -3.5 L20 -4 L18 0 L20 4 L16.5 3.5 L15 6 L13 4 L11 6 L9 3.5 L7 5 L5 2 L3 3 Z" fill="url(#hollyLeaf)" stroke="#0a3315" strokeWidth="0.6" strokeLinejoin="round" transform="scale(0.8)" /><path d="M1 0 Q8 -0.5 14 0" stroke="#a8d5a0" strokeWidth="0.6" fill="none" opacity="0.8" /></g>
+          <circle cx="-2.6" cy="-1.2" r="3.4" fill="url(#hollyBerry)" stroke="#5c0710" strokeWidth="0.3" />
+          <circle cx="2.8" cy="-1.6" r="3.2" fill="url(#hollyBerry)" stroke="#5c0710" strokeWidth="0.3" />
+          <circle cx="0.2" cy="3" r="3.3" fill="url(#hollyBerry)" stroke="#5c0710" strokeWidth="0.3" />
+          <circle cx="-3.6" cy="-2.4" r="0.9" fill="#fff" opacity="0.75" />
+          <circle cx="1.8" cy="-2.8" r="0.85" fill="#fff" opacity="0.75" />
+          <circle cx="-0.8" cy="1.8" r="0.9" fill="#fff" opacity="0.75" />
         </svg>
         <span className="flash-deal-badge shrink-0 rounded-full bg-[hsl(var(--flash-deal-foreground))] px-2.5 py-1 text-[10px] font-extrabold leading-none tracking-[0.12em] text-[hsl(var(--flash-deal))] sm:text-xs">
           HOLIDAY FLASH DEAL
