@@ -6,6 +6,8 @@ import {
 } from "@/lib/attribution";
 import { giftAttributes, updateCartAttributes } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
+import { ensureFlashDealDiscount } from "@/lib/flashDealDiscount";
+import { toast } from "sonner";
 
 export { captureAttributionParams };
 
@@ -47,12 +49,21 @@ async function saveAttributionToCart(): Promise<void> {
  * Send the buyer to Shopify hosted checkout (checkout.layngo.com) in the same tab.
  * Inside an iframe (Lovable preview) Shopify refuses to load, so open a new tab there only.
  */
-export async function navigateToCheckout(checkoutUrl: string): Promise<void> {
+export async function navigateToCheckout(checkoutUrl: string): Promise<boolean> {
+  const { cartId, items } = useCartStore.getState();
+  if (!cartId) return false;
+  try {
+    await ensureFlashDealDiscount(cartId, items);
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : "We couldn't confirm your discount. Please try again.");
+    return false;
+  }
   await saveAttributionToCart();
   const linkedUrl = await decorateCheckoutUrlWithGaLinker(withAttributionParams(checkoutUrl));
   if (isEmbeddedInFrame()) {
     window.open(linkedUrl, "_blank", "noopener,noreferrer");
-    return;
+    return true;
   }
   window.location.assign(linkedUrl);
+  return true;
 }

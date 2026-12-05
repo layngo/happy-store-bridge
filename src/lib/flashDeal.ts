@@ -12,6 +12,8 @@ export interface FlashDealConfig {
   /** Only these variant titles are offered (null = all colors). */
   variantTitles: string[] | null;
   code: string;
+  /** Pet bed uses Shopify's automatic discount; NailSpa explicitly applies a code. */
+  applyCode: boolean;
   /** Optional color word for the opening bar copy, e.g. "pink". */
   adjective?: string;
 }
@@ -23,13 +25,15 @@ export const FLASH_DEALS = {
     noun: "pet bed",
     variantTitles: null,
     code: "FLASH-PET",
+    applyCode: false,
   },
   nailspa: {
     handle: "lay-n-go-nailspa-18",
     title: 'Lay-n-Go NailSpa (18")',
     noun: "NailSpa",
     variantTitles: ["What a Doll"],
-    code: "FLASH-NAILSPA",
+    code: "Flash Deal: Free Pink NailSpa",
+    applyCode: true,
     adjective: "pink",
   },
 } satisfies Record<string, FlashDealConfig>;

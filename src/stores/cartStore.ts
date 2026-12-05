@@ -28,7 +28,7 @@ interface CartStore {
   giftMessage: string;
   /** The gift message last saved to Shopify ('' = none), used to skip redundant saves. */
   savedGiftMessage: string;
-  addItem: (item: Omit<CartItem, 'lineId'>) => Promise<void>;
+  addItem: (item: Omit<CartItem, 'lineId'>) => Promise<boolean>;
   updateQuantity: (variantId: string, quantity: number) => Promise<void>;
   removeItem: (variantId: string) => Promise<void>;
   clearCart: () => void;
@@ -60,18 +60,21 @@ export const useCartStore = create<CartStore>()(
             const result = await createShopifyCart({ ...item, lineId: null });
             if (result) {
               set({ cartId: result.cartId, checkoutUrl: result.checkoutUrl, items: [{ ...item, lineId: result.lineId }], savedGiftMessage: '' });
+              return true;
             }
           } else if (existingItem) {
             const newQuantity = existingItem.quantity + item.quantity;
-            if (!existingItem.lineId) return;
+            if (!existingItem.lineId) return false;
             const result = await updateShopifyCartLine(cartId, existingItem.lineId, newQuantity);
             if (result.success) {
               set({ items: get().items.map(i => i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i) });
+              return true;
             } else if (result.cartNotFound) clearCart();
           } else {
             const result = await addLineToShopifyCart(cartId, { ...item, lineId: null });
-            if (result.success) {
+            if (result.success && result.lineId) {
               set({ items: [...get().items, { ...item, lineId: result.lineId ?? null }] });
+              return true;
             } else if (result.cartNotFound) clearCart();
           }
         } catch (error) {
@@ -79,6 +82,7 @@ export const useCartStore = create<CartStore>()(
         } finally {
           set({ isLoading: false });
         }
+        return false;
       },
 
       updateQuantity: async (variantId, quantity) => {

@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { useFlashDeal } from "@/hooks/useFlashDeal";
 import { fetchProductByHandle, type ShopifyProduct } from "@/lib/shopify";
-import { FLASH_DEAL, FLASH_NOUN, FLASH_PET_CODE, FLASH_PET_HANDLE, FLASH_PET_TITLE, FLASH_PET_URL, FLASH_THRESHOLD } from "@/lib/flashDeal";
+import { FLASH_DEAL, FLASH_NOUN, FLASH_PET_CODE, FLASH_PET_HANDLE, FLASH_PET_TITLE, FLASH_PET_URL, FLASH_THRESHOLD, getFlashDealState } from "@/lib/flashDeal";
 import { cn } from "@/lib/utils";
+import { ensureFlashDealDiscount } from "@/lib/flashDealDiscount";
 
 async function copyCode() {
   try {
@@ -63,7 +64,7 @@ export function FlashDealPopup() {
     setClaiming(true);
     try {
       if (!freeApplied && product && variant) {
-        await addItem({
+        const added = await addItem({
           product: { node: product },
           variantId: variant.id,
           variantTitle: variant.title,
@@ -71,9 +72,15 @@ export function FlashDealPopup() {
           quantity: 1,
           selectedOptions: variant.selectedOptions,
         });
+        if (!added) throw new Error("Your gift was not added. Please try again.");
       }
-      toast.success(`Free ${FLASH_NOUN} claimed`, { description: "It comes off automatically at checkout." });
+      const { cartId, items } = useCartStore.getState();
+      if (!cartId || !getFlashDealState(items).freeApplied) throw new Error("Add three qualifying items before claiming your gift.");
+      await ensureFlashDealDiscount(cartId, items);
+      toast.success(`Free ${FLASH_NOUN} claimed`, { description: "Your discount has been applied." });
       setOpen(false);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "We couldn't apply your gift discount. Please try again.");
     } finally {
       setClaiming(false);
     }
@@ -137,7 +144,7 @@ export function FlashDealPopup() {
           <span className="whitespace-nowrap">automatically at checkout.</span>
         </p>
 
-        <Button className="h-12 w-full rounded-full text-base font-semibold" onClick={handleClaim} disabled={claiming}>
+        <Button className="h-12 w-full rounded-full text-base font-semibold" onClick={handleClaim} disabled={claiming || !variant?.availableForSale}>
           Click Here to Claim Your Free {FLASH_NOUN === "pet bed" ? "Pet Bed" : FLASH_NOUN}
         </Button>
         <Button

@@ -195,7 +195,7 @@ export const ProductCard = ({ product, variant = "default", listName }: ProductC
     e.preventDefault();
     e.stopPropagation();
     if (!selectedVariant) return;
-    await addItem({
+    const added = await addItem({
       product,
       variantId: selectedVariant.id,
       variantTitle: selectedVariant.title,
@@ -203,6 +203,10 @@ export const ProductCard = ({ product, variant = "default", listName }: ProductC
       quantity: 1,
       selectedOptions: selectedVariant.selectedOptions || [],
     });
+    if (!added) {
+      toast.error("Item was not added. Please try again.");
+      return;
+    }
     trackAddToCart({ ...analyticsItem(), quantity: 1 });
     toast.success("Added to cart", {
       description: node.title,

@@ -1438,7 +1438,7 @@ const ProductDetail = () => {
         }
       : product;
     const shopifyProduct: ShopifyProduct = { node: productWithHero };
-    await addItem({
+    const added = await addItem({
       product: shopifyProduct,
       variantId: selectedVariant.id,
       variantTitle: selectedVariant.title,
@@ -1446,6 +1446,10 @@ const ProductDetail = () => {
       quantity,
       selectedOptions: selectedVariant.selectedOptions || [],
     });
+    if (!added) {
+      toast.error("Item was not added. Please try again.");
+      return;
+    }
     toast.success("Added to cart", {
       description: `${product.title} × ${quantity}`,
       position: "top-center",

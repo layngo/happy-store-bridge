@@ -151,9 +151,10 @@ export const CartDrawer = ({ triggerClassName }: { triggerClassName?: string }) 
     await syncCart();
     const url = getCheckoutUrl();
     if (url) {
-      beginCheckout(cartItemsToAnalyticsItems(items), totalPrice);
-      setIsOpen(false);
-      await navigateToCheckout(url);
+      if (await navigateToCheckout(url)) {
+        beginCheckout(cartItemsToAnalyticsItems(items), totalPrice);
+        setIsOpen(false);
+      }
       return;
     }
     toast.error("Checkout unavailable", {
