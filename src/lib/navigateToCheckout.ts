@@ -3,6 +3,7 @@ import {
   captureAttributionParams,
   getAttributionAttributes,
   getAttributionParams,
+  CHECKOUT_URL_KEYS,
 } from "@/lib/attribution";
 import { giftAttributes, updateCartAttributes } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
@@ -24,8 +25,9 @@ export function isEmbeddedInFrame(): boolean {
 export function withAttributionParams(checkoutUrl: string): string {
   try {
     const url = new URL(checkoutUrl);
-    for (const [key, value] of Object.entries(getAttributionParams())) {
-      if (value) url.searchParams.set(key, value);
+    const params = getAttributionParams();
+    for (const key of CHECKOUT_URL_KEYS) {
+      if (params[key]) url.searchParams.set(key, params[key]);
     }
     url.searchParams.delete("preview_theme_id");
     return url.toString();

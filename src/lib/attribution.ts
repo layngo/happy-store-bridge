@@ -7,7 +7,22 @@ export const ATTRIBUTION_KEYS = [
   "utm_term",
   "fbclid",
   "gclid",
+  "ttclid",
 ] as const;
+
+/** The subset that is also appended to the checkout URL. */
+export const CHECKOUT_URL_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "fbclid",
+  "gclid",
+] as const;
+
+const LANDING_PAGE = "landing_page";
+const LANDING_REFERRER = "landing_referrer";
 
 const STORAGE_KEY = "layngo_attribution_params";
 const TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -29,17 +44,37 @@ function readStored(): Record<string, string> {
   }
 }
 
-/** Save attribution params from the landing URL. */
-export function captureAttributionParams(): void {
+/**
+ * Save attribution from the landing page: UTM values, click IDs, the landing URL and its referrer.
+ * A landing that carries UTM values replaces the whole earlier UTM set; a landing that carries any
+ * tracked value also replaces the saved landing page and referrer, so they describe the same visit.
+ */
+export function captureAttributionParams(
+  href: string = window.location.href,
+  referrer: string = document.referrer,
+): void {
   try {
-    const current = new URLSearchParams(window.location.search);
+    const current = new URL(href).searchParams;
     const found: Record<string, string> = {};
     for (const key of ATTRIBUTION_KEYS) {
       const value = current.get(key);
       if (value) found[key] = value;
     }
-    if (Object.keys(found).length === 0) return;
-    const params = { ...readStored(), ...found };
+    const stored = readStored();
+    const hasNew = Object.keys(found).length > 0;
+    if (!hasNew && stored[LANDING_PAGE]) return;
+
+    const params = { ...stored };
+    if (Object.keys(found).some((key) => key.startsWith("utm_"))) {
+      for (const key of Object.keys(params)) {
+        if (key.startsWith("utm_")) delete params[key];
+      }
+    }
+    Object.assign(params, found);
+    params[LANDING_PAGE] = href;
+    if (referrer) params[LANDING_REFERRER] = referrer;
+    else delete params[LANDING_REFERRER];
+
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ params, savedAt: Date.now() } satisfies Stored));
   } catch {
     /* storage unavailable */
