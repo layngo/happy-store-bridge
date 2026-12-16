@@ -1,0 +1,23 @@
+.holiday-shipping-popup {
+  border-color: hsl(var(--holiday-evergreen));
+  background: hsl(var(--holiday-snow));
+  color: hsl(var(--foreground));
+}
+.holiday-shipping-header {
+  background: hsl(var(--holiday-evergreen));
+  color: hsl(var(--holiday-snow));
+}
+.holiday-shipping-popup > button {
+  color: hsl(var(--holiday-snow));
+  background: hsl(var(--holiday-evergreen));
+}
+.holiday-shipping-holly { color: hsl(var(--holiday-snow)); }
+.holiday-shipping-berries { fill: hsl(var(--holiday-berry)); stroke: hsl(var(--holiday-snow)); }
+.holiday-shipping-date { color: hsl(var(--holiday-evergreen)); }
+.holiday-shipping-late { color: hsl(var(--holiday-berry)); }
+.holiday-shipping-divider { border-color: hsl(var(--holiday-silver)); }
+.holiday-shipping-cta {
+  background: hsl(var(--holiday-evergreen));
+  color: hsl(var(--holiday-snow));
+}
+.holiday-shipping-cta:hover { background: hsl(var(--holiday-evergreen) / 0.9); }

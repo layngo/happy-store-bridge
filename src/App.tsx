@@ -11,7 +11,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useCartSync } from "@/hooks/useCartSync";
 import { FlashDealPopup } from "@/components/FlashDealPopup";
 import { useScrollDepth } from "@/hooks/useScrollDepth";
-import { FirstVisitDiscountPopup } from "@/components/FirstVisitDiscountPopup";
+import { SeasonalWelcomePopup } from "@/components/SeasonalWelcomePopup";
 import { SiteChatbot } from "@/components/SiteChatbot";
 import Index from "./pages/Index.tsx";
 import ProductDetail from "./pages/ProductDetail.tsx";
@@ -53,7 +53,7 @@ const AppContent = () => {
     <>
       <ScrollToTop />
       <SkipToMain />
-      <FirstVisitDiscountPopup />
+      <SeasonalWelcomePopup />
       <FlashDealPopup />
       <SiteChatbot />
       <Routes>

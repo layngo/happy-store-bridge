@@ -16,6 +16,10 @@
 
 @layer base {
   :root {
+    --holiday-evergreen: 151 42% 22%;
+    --holiday-berry: 352 57% 38%;
+    --holiday-snow: 0 0% 100%;
+    --holiday-silver: 210 14% 91%;
     --flash-deal: var(--primary);
     --flash-deal-foreground: var(--primary-foreground);
     --flash-deal-ink: var(--primary);
