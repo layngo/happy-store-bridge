@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Gift, Truck, CalendarClock, ArrowRight } from "lucide-react";
+import { Truck, CalendarClock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { HOLIDAY_SHIPPING_RULES } from "@/lib/holidayShipping";
@@ -50,7 +50,6 @@ export function HolidayShippingPopup() {
               <p className="mt-1 text-base leading-snug"><strong>Lay-n-Go cannot guarantee arrival before Christmas</strong> for orders shipping during these dates.</p>
             </div>
           </div>
-          <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground"><Gift className="h-4 w-4 shrink-0" aria-hidden="true" />Thank you for gifting Lay-n-Go.</p>
           <Button className="holiday-shipping-cta h-12 w-full gap-2 rounded-md text-base font-semibold" onClick={dismiss}>Continue Shopping<ArrowRight className="h-4 w-4" aria-hidden="true" /></Button>
         </div>
       </DialogContent>
