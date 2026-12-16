@@ -46,8 +46,8 @@ function readStored(): Record<string, string> {
 
 /**
  * Save attribution from the landing page: UTM values, click IDs, the landing URL and its referrer.
- * A landing that carries UTM values replaces the whole earlier UTM set; a landing that carries any
- * tracked value also replaces the saved landing page and referrer, so they describe the same visit.
+ * A landing that carries UTM values replaces the whole earlier UTM set; each click ID is replaced by a
+ * newer one of its kind. The landing page and referrer are saved once, from the first visit, and kept.
  */
 export function captureAttributionParams(
   href: string = window.location.href,
@@ -71,9 +71,10 @@ export function captureAttributionParams(
       }
     }
     Object.assign(params, found);
-    params[LANDING_PAGE] = href;
-    if (referrer) params[LANDING_REFERRER] = referrer;
-    else delete params[LANDING_REFERRER];
+    if (!params[LANDING_PAGE]) {
+      params[LANDING_PAGE] = href;
+      if (referrer) params[LANDING_REFERRER] = referrer;
+    }
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ params, savedAt: Date.now() } satisfies Stored));
   } catch {
