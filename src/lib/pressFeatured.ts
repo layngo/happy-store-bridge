@@ -1,3 +1,6 @@
+import grommetBannerAsset from "@/assets/press-grommet-banner.png.asset.json";
+import grommetMobileAsset from "@/assets/press-grommet-mobile.png.asset.json";
+
 export type PressFeaturedLayout = "banner" | "card" | "pressArt";
 
 export type PressFeaturedItem = {
@@ -6,6 +9,8 @@ export type PressFeaturedItem = {
   headline: string;
   href: string;
   linkLabel: string;
+  /** Optional mobile caption below pressArt cards. */
+  mobileLinkLabel?: string;
   dateLabel: string;
   productName: string;
   quote?: string;
@@ -37,6 +42,21 @@ export type PressFeaturedItem = {
 };
 
 export const PRESS_FEATURED_ITEMS: readonly PressFeaturedItem[] = [
+  {
+    layout: "pressArt",
+    publication: "The Grommet",
+    headline: "Most trending on The Grommet.",
+    href: "https://thegrommet.com/product/beauty/lay-n-go-cosmo",
+    linkLabel: "VIEW ON THE GROMMET",
+    mobileLinkLabel: "Click to view on The Grommet",
+    dateLabel: "",
+    productName: "Lay-n-Go COSMO. Pack it away with one pull.",
+    imageSrc: grommetBannerAsset.url,
+    bannerMobileImageSrc: grommetMobileAsset.url,
+    imageAlt:
+      "Most trending on The Grommet: Lay-n-Go COSMO cosmetic bag with 464 upvotes",
+    imageAspect: "2048/768",
+  },
   {
     layout: "pressArt",
     publication: "PEOPLE",

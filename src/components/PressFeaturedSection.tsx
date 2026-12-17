@@ -115,16 +115,24 @@ function PressFeaturedPressArtCard({
         rel="noopener noreferrer"
         className="group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
-        <img
-          src={item.imageSrc}
-          srcSet={item.imageSrcSet}
-          sizes={item.imageSrcSet ? "(min-width: 768px) 80rem, 100vw" : undefined}
-          alt={item.imageAlt}
-          className="block h-auto w-full"
-          style={{ aspectRatio: desktopAspect }}
-          loading="eager"
-          decoding="async"
-        />
+        <picture className="block w-full">
+          {item.bannerMobileImageSrc ? (
+            <source
+              media="(max-width: 767px)"
+              srcSet={item.bannerMobileImageSrcSet ?? item.bannerMobileImageSrc}
+            />
+          ) : null}
+          <img
+            src={item.imageSrc}
+            srcSet={item.imageSrcSet}
+            sizes={item.imageSrcSet ? "(min-width: 768px) 80rem, 100vw" : undefined}
+            alt={item.imageAlt}
+            className="block h-auto w-full"
+            style={item.bannerMobileImageSrc ? undefined : { aspectRatio: desktopAspect }}
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
         <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 hidden md:inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 font-heading text-sm font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors group-hover:bg-primary/90 sm:bottom-5">
           {item.linkLabel}
         </span>
@@ -136,7 +144,7 @@ function PressFeaturedPressArtCard({
         rel="noopener noreferrer"
         className="mt-1.5 block text-center text-xs text-muted-foreground underline-offset-2 hover:underline md:hidden"
       >
-        Click to view full article
+        {item.mobileLinkLabel ?? "Click to view full article"}
       </a>
     </div>
   );
