@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Truck, CalendarClock, ArrowRight } from "lucide-react";
+import { Truck, CalendarClock, Tag, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { HOLIDAY_SHIPPING_RULES } from "@/lib/holidayShipping";
@@ -33,14 +33,14 @@ export function HolidayShippingPopup() {
           </svg>
           <p className="mb-2 text-xs font-semibold uppercase">A little holiday heads-up</p>
           <DialogTitle className="font-heading text-3xl font-bold leading-tight tracking-normal sm:text-4xl">Christmas Shipping</DialogTitle>
-          <DialogDescription className="mt-2 text-base leading-snug text-inherit">Sending a little joy? Keep these dates in mind.</DialogDescription>
+          <DialogDescription className="mt-2 text-base leading-snug text-inherit">Sending a little joy? Please keep these dates in mind.</DialogDescription>
         </div>
         <div className="space-y-5 px-6 py-6 sm:px-8 sm:py-7">
           <div className="flex items-start gap-3">
             <Truck className="holiday-shipping-date mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
             <div>
               <h3 className="holiday-shipping-date text-xl font-bold leading-tight">December {expedited.from}–{expedited.through}</h3>
-              <p className="mt-1 text-base leading-snug">Orders shipping during these dates require you to purchase <strong>{expedited.requiredDays}-day shipping</strong> to arrive by Christmas.</p>
+              <p className="mt-1 text-base leading-snug">Important Christmas gifts purchased during these dates should use <strong>{expedited.requiredDays}-day shipping</strong> to ensure timely delivery.</p>
             </div>
           </div>
           <div className="holiday-shipping-divider flex items-start gap-3 border-t pt-5">
@@ -48,6 +48,13 @@ export function HolidayShippingPopup() {
             <div>
               <h3 className="holiday-shipping-late text-xl font-bold leading-tight">December {notGuaranteed.from}–{notGuaranteed.through}</h3>
               <p className="mt-1 text-base leading-snug"><strong>Lay-n-Go cannot guarantee arrival before Christmas</strong> for orders shipping during these dates.</p>
+            </div>
+          </div>
+          <div className="holiday-shipping-divider flex items-start gap-3 border-t pt-5">
+            <Tag className="holiday-shipping-date mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
+            <div>
+              <h3 className="holiday-shipping-date text-xl font-bold leading-tight">A Little Help from Lay-n-Go!</h3>
+              <p className="mt-1 text-base leading-snug">You can use code <strong>2026THANKS</strong> to get 10% off your order to help with any additional shipping charges.</p>
             </div>
           </div>
           <Button className="holiday-shipping-cta h-12 w-full gap-2 rounded-md text-base font-semibold" onClick={dismiss}>Continue Shopping<ArrowRight className="h-4 w-4" aria-hidden="true" /></Button>
