@@ -16,8 +16,8 @@
 .holiday-shipping-date { color: hsl(var(--holiday-evergreen)); }
 .holiday-shipping-late { color: hsl(var(--holiday-berry)); }
 .holiday-shipping-divider { border-color: hsl(var(--holiday-silver)); }
-.holiday-shipping-cta {
+.holiday-shipping-popup .holiday-shipping-cta {
   background: hsl(var(--holiday-berry));
   color: hsl(var(--holiday-snow));
 }
-.holiday-shipping-cta:hover { background: hsl(var(--holiday-berry) / 0.9); }
+.holiday-shipping-popup .holiday-shipping-cta:hover { background: hsl(var(--holiday-berry) / 0.9); }
