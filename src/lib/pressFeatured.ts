@@ -1,6 +1,5 @@
 import grommetBannerAsset from "@/assets/press-grommet-banner.png.asset.json";
 import grommetMobileAsset from "@/assets/press-grommet-mobile.png.asset.json";
-import grommetChristmasAsset from "@/assets/press-grommet-christmas.png.asset.json";
 
 export type PressFeaturedLayout = "banner" | "card" | "pressArt";
 
@@ -45,20 +44,6 @@ export type PressFeaturedItem = {
 };
 
 export const PRESS_FEATURED_ITEMS: readonly PressFeaturedItem[] = [
-  {
-    layout: "pressArt",
-    compactArtwork: true,
-    publication: "The Grommet",
-    headline: "Christmas: Most trending on Grommet.",
-    href: "https://thegrommet.com/product/beauty/lay-n-go-cosmo",
-    linkLabel: "VIEW ON THE GROMMET",
-    mobileLinkLabel: "Click to view on The Grommet",
-    dateLabel: "",
-    productName: "Lay-n-Go COSMO. Pack it away with one pull.",
-    imageSrc: grommetChristmasAsset.url,
-    imageAlt: "Christmas Grommet feature: Most trending Lay-n-Go COSMO with holiday lights and 464 upvotes",
-    imageAspect: "1/1",
-  },
   {
     layout: "pressArt",
     publication: "The Grommet",
