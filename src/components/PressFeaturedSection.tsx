@@ -107,7 +107,7 @@ function PressFeaturedPressArtCard({
   const desktopAspect = (item.imageAspect ?? "2048/768").replace("/", " / ");
 
   return (
-    <div className={cn("not-prose w-full", className)}>
+    <div className={cn("not-prose w-full", item.compactArtwork && "mx-auto max-w-2xl", className)}>
     <article className="relative w-full overflow-hidden rounded-2xl border-2 border-black">
       <a
         href={item.href}
@@ -311,7 +311,7 @@ export function PressFeaturedSection() {
       <div className="mx-auto w-full max-w-[min(100%,80rem)] px-4 sm:px-6">
         <div className="space-y-6 sm:space-y-8 md:space-y-10">
           {pressArtItems.map((item) => (
-            <PressFeaturedPressArtCard key={item.href} item={item} />
+            <PressFeaturedPressArtCard key={`${item.href}-${item.headline}`} item={item} />
           ))}
 
           {bannerItems.map((item) => (
