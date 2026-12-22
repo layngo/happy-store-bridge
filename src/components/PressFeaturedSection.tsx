@@ -105,14 +105,15 @@ function PressFeaturedPressArtCard({
   className?: string;
 }) {
   const desktopAspect = (item.imageAspect ?? "2048/768").replace("/", " / ");
+  const ArtworkContainer = item.disableLink ? "div" : "a";
 
   return (
     <div className={cn("not-prose w-full", item.compactArtwork && "mx-auto max-w-2xl", className)}>
     <article className="relative w-full overflow-hidden rounded-2xl border-2 border-black">
-      <a
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
+      <ArtworkContainer
+        href={item.disableLink ? undefined : item.href}
+        target={item.disableLink ? undefined : "_blank"}
+        rel={item.disableLink ? undefined : "noopener noreferrer"}
         className="group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         <picture className="block w-full">
@@ -133,19 +134,19 @@ function PressFeaturedPressArtCard({
             decoding="async"
           />
         </picture>
-        {!item.hideDesktopLink && <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 hidden md:inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 font-heading text-sm font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors group-hover:bg-primary/90 sm:bottom-5">
+        {!item.disableLink && !item.hideDesktopLink && <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 hidden md:inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 font-heading text-sm font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors group-hover:bg-primary/90 sm:bottom-5">
           {item.linkLabel}
         </span>}
-      </a>
+      </ArtworkContainer>
     </article>
-      <a
+      {!item.disableLink && <a
         href={item.href}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-1.5 block text-center text-xs text-muted-foreground underline-offset-2 hover:underline md:hidden"
       >
         {item.mobileLinkLabel ?? "Click to view full article"}
-      </a>
+      </a>}
     </div>
   );
 }
