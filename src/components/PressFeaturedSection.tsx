@@ -133,9 +133,9 @@ function PressFeaturedPressArtCard({
             decoding="async"
           />
         </picture>
-        <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 hidden md:inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 font-heading text-sm font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors group-hover:bg-primary/90 sm:bottom-5">
+        {!item.hideDesktopLink && <span className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 hidden md:inline-flex w-fit items-center justify-center rounded-full bg-primary px-6 py-2.5 font-heading text-sm font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors group-hover:bg-primary/90 sm:bottom-5">
           {item.linkLabel}
-        </span>
+        </span>}
       </a>
     </article>
       <a

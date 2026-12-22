@@ -11,6 +11,8 @@ export type PressFeaturedItem = {
   headline: string;
   href: string;
   linkLabel: string;
+  /** Hide the extra desktop button while keeping the artwork linked. */
+  hideDesktopLink?: boolean;
   /** Optional mobile caption below pressArt cards. */
   mobileLinkLabel?: string;
   dateLabel: string;
@@ -50,6 +52,7 @@ export const PRESS_FEATURED_ITEMS: readonly PressFeaturedItem[] = [
     headline: "Most trending on The Grommet.",
     href: "https://thegrommet.com/product/beauty/lay-n-go-cosmo",
     linkLabel: "VIEW ON THE GROMMET",
+    hideDesktopLink: true,
     mobileLinkLabel: "Click to view on The Grommet",
     dateLabel: "",
     productName: "Lay-n-Go COSMO. Pack it away with one pull.",
