@@ -7,16 +7,17 @@ import "./HolidayShippingPopup.css";
 
 const SEEN_KEY = "layngo_holiday_shipping_2026_seen";
 
-export function HolidayShippingPopup() {
+export function HolidayShippingPopup({ lateDecember = false }: { lateDecember?: boolean }) {
+  const seenKey = lateDecember ? "layngo_late_december_christmas_2026_seen" : SEEN_KEY;
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    try { if (sessionStorage.getItem(SEEN_KEY)) return; } catch { /* Storage is optional. */ }
+    try { if (sessionStorage.getItem(seenKey)) return; } catch { /* Storage is optional. */ }
     const timer = window.setTimeout(() => setOpen(true), 600);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [seenKey]);
 
   const dismiss = () => {
-    try { sessionStorage.setItem(SEEN_KEY, "1"); } catch { /* Still allow closing. */ }
+    try { sessionStorage.setItem(seenKey, "1"); } catch { /* Still allow closing. */ }
     setOpen(false);
   };
   const { expedited, notGuaranteed } = HOLIDAY_SHIPPING_RULES;
@@ -36,14 +37,14 @@ export function HolidayShippingPopup() {
           <DialogDescription className="mt-2 text-base leading-snug text-inherit">Sending a little joy? Please keep these dates in mind.</DialogDescription>
         </div>
         <div className="space-y-5 px-6 py-6 sm:px-8 sm:py-7">
-          <div className="flex items-start gap-3">
+          {!lateDecember && <div className="flex items-start gap-3">
             <Truck className="holiday-shipping-date mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
             <div>
               <h3 className="holiday-shipping-date text-xl font-bold leading-tight">December {expedited.from}–{expedited.through}</h3>
               <p className="mt-1 text-base leading-snug">Important Christmas gifts purchased during these dates should use <strong>{expedited.requiredDays}-day shipping</strong> to ensure timely delivery.</p>
             </div>
-          </div>
-          <div className="holiday-shipping-divider flex items-start gap-3 border-t pt-5">
+          </div>}
+          <div className={lateDecember ? "flex items-start gap-3" : "holiday-shipping-divider flex items-start gap-3 border-t pt-5"}>
             <CalendarClock className="holiday-shipping-late mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
             <div>
               <h3 className="holiday-shipping-late text-xl font-bold leading-tight">December {notGuaranteed.from}–{notGuaranteed.through}</h3>
