@@ -48,7 +48,7 @@ export function HolidayShippingPopup({ lateDecember = false }: { lateDecember?: 
             <CalendarClock className="holiday-shipping-late mt-1 h-6 w-6 shrink-0" aria-hidden="true" />
             <div>
               <h3 className="holiday-shipping-late text-xl font-bold leading-tight">December {notGuaranteed.from}–{notGuaranteed.through}</h3>
-              <p className="mt-1 text-base leading-snug"><strong>Lay-n-Go cannot guarantee arrival before Christmas</strong> for orders shipping during these dates.</p>
+              <p className="mt-1 text-base leading-snug">Unfortunately, <strong>Lay-n-Go cannot guarantee arrival before Christmas</strong> for orders shipping during these dates. We wish you all a very Merry Christmas &amp; Happy Holidays from our family to yours!</p>
             </div>
           </div>
           <div className="holiday-shipping-divider flex items-start gap-3 border-t pt-5">
