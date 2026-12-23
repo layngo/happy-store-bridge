@@ -234,7 +234,7 @@ const CosmeticBagsV2 = () => {
   return (
     <div className="min-h-dvh bg-background flex flex-col">
       <PageSeo
-        title="Cosmetic Bags"
+        title={getStaticPageSeo("/shop/cosmetic-bags").title ?? "Cosmetic Bags"}
         description={getStaticPageSeo("/shop/cosmetic-bags").description}
         pathname="/shop/cosmetic-bags"
         keywords={getStaticPageSeo("/shop/cosmetic-bags").keywords}

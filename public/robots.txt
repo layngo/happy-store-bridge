@@ -58,6 +58,12 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 # AI-readable site summary: https://layngo.com/llms.txt
 # Alternate: https://layngo.com/ai.txt
 

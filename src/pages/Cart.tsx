@@ -64,7 +64,7 @@ const CartPage = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <PageSeo title="Your Cart | Lay-n-Go" description="Review the items in your bag and checkout." />
+      <PageSeo title="Your Cart | Lay-n-Go" description="Review the items in your bag and checkout." pathname="/cart" noindex />
       <Header />
       <main id="main-content" className="flex-1 px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-5xl">

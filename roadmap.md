@@ -12,3 +12,10 @@
 - [x] Save a separate late-December version, keeping the original design and coupon but omitting December 18–20.
 - [x] Schedule it December 21–24 in New York, then restore the original welcome offer.
 - [x] Verify the late-December popup on desktop and phone, dismissal, and December 25 restoration.
+# Search and AI readability
+- [x] robots.txt names Claude-SearchBot and Claude-User; sitemap lists products, collections and press sub-pages on layngo.com.
+- [x] Every built page ships its own title, description, canonical, share tags, one H1, text and structured data in the first HTML.
+- [x] Product pages: Product data with real SKU and GTIN where Shopify has a barcode; visible "Product details" section.
+- [ ] Materials for the play mats and Traveler, and Defender Tactical size detail: waiting on the owner.
+- [ ] Barcodes for 7 Cosmo (20") variants: waiting on the owner (add in Shopify).
+- [ ] Blog posts, Article data and product links: no blog exists; waiting on the owner for posts.

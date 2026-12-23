@@ -173,41 +173,65 @@ export function webPageJsonLd(title: string, description: string, pathname: stri
   };
 }
 
+export type ProductJsonLdVariant = {
+  title?: string;
+  sku?: string | null;
+  barcode?: string | null;
+  price: string;
+  available: boolean;
+};
+
+/** A Shopify barcode counts as a GTIN only when it is 8, 12, 13 or 14 digits. */
+export function gtinFromBarcode(barcode?: string | null): string | undefined {
+  const digits = (barcode ?? "").trim();
+  return /^(\d{8}|\d{12,14})$/.test(digits) ? digits : undefined;
+}
+
 export function productJsonLd(options: {
   name: string;
   description: string;
   handle: string;
   images: string[];
-  price: string;
   currency: string;
-  inStock: boolean;
-  sku?: string;
+  variants: ProductJsonLdVariant[];
+  /** Variant the shopper is looking at; its SKU and GTIN lead. */
+  selectedIndex?: number;
   tags?: string[];
 }) {
   const category = options.tags?.find((t) => t.length > 2) ?? "Organizational bags";
+  const url = absoluteUrl(`/product/${options.handle}`);
+  const lead = options.variants[options.selectedIndex ?? 0] ?? options.variants[0];
+  const leadSku = lead?.sku?.trim();
+  const leadGtin = gtinFromBarcode(lead?.barcode);
+  const offers = options.variants.map((v) => {
+    const sku = v.sku?.trim();
+    const gtin = gtinFromBarcode(v.barcode);
+    return {
+      "@type": "Offer",
+      url,
+      ...(v.title && options.variants.length > 1 ? { name: v.title } : {}),
+      ...(sku ? { sku } : {}),
+      ...(gtin ? { gtin } : {}),
+      price: v.price,
+      priceCurrency: options.currency,
+      availability: v.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": `${SITE_URL}/#organization` },
+    };
+  });
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: options.name,
     description: truncateText(options.description, 500),
     image: options.images,
-    sku: options.sku ?? options.handle,
-    mpn: options.handle,
+    ...(leadSku ? { sku: leadSku } : {}),
+    ...(leadGtin ? { gtin: leadGtin } : {}),
     category,
     brand: { "@type": "Brand", name: SITE_NAME },
     manufacturer: { "@id": `${SITE_URL}/#organization` },
-    url: absoluteUrl(`/product/${options.handle}`),
-    offers: {
-      "@type": "Offer",
-      url: absoluteUrl(`/product/${options.handle}`),
-      price: options.price,
-      priceCurrency: options.currency,
-      availability: options.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@id": `${SITE_URL}/#organization` },
-    },
+    url,
+    offers: offers.length === 1 ? offers[0] : offers,
   };
 }
 

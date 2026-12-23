@@ -6,9 +6,6 @@
   <url><loc>https://layngo.com/collections</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority></url>
-  <url><loc>https://layngo.com/search</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority></url>
   <url><loc>https://layngo.com/shop/cosmetic-bags</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
@@ -42,75 +39,93 @@
   <url><loc>https://layngo.com/pages/small-businesses</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority></url>
-  <url><loc>https://layngo.com/pages/contact#wholesale</loc>
+  <url><loc>https://layngo.com/pages/press/category/travel-lifestyle</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.45</priority></url>
+    <priority>0.4</priority></url>
+  <url><loc>https://layngo.com/pages/press/category/gifts-roundups</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority></url>
+  <url><loc>https://layngo.com/pages/press/category/business-entrepreneurship</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority></url>
+  <url><loc>https://layngo.com/pages/press/2017-2018</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority></url>
+  <url><loc>https://layngo.com/pages/press/2015-2016</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority></url>
+  <url><loc>https://layngo.com/pages/press/2013-2014</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority></url>
+  <url><loc>https://layngo.com/pages/press/2011-2012</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority></url>
   <url><loc>https://layngo.com/collections/cosmetic-bags</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
   <url><loc>https://layngo.com/collections/technology</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
   <url><loc>https://layngo.com/collections/play</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
   <url><loc>https://layngo.com/collections/pet-solutions</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
   <url><loc>https://layngo.com/collections/military-first-responder</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
   <url><loc>https://layngo.com/collections/nail-solutions</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-cosmo-20</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-cosmo-deluxe-22</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-large-60</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-lite-18</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-nailspa-18</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-travel-dog-bed-44</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-traveler-20</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-lifestyle-44</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-tactical-bag-20</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/cosmo-16-mini</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
   <url><loc>https://layngo.com/product/lay-n-go-defender-mini-16</loc>
-    <lastmod>2026-07-08</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority></url>
 </urlset>

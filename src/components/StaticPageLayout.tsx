@@ -35,9 +35,9 @@ export const StaticPageLayout = ({
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <PageSeo
-        title={title}
+        title={seo.title ?? title}
         description={description ?? seo.description}
-        pathname={pathname}
+        pathname={seo.canonicalPath ?? pathname}
         keywords={keywords ?? seo.keywords}
         jsonLd={jsonLd}
       />

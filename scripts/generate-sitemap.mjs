@@ -18,7 +18,6 @@ const TOKEN = "2c8a6550838731f6030da2127100d9c9";
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/collections", priority: "0.9", changefreq: "weekly" },
-  { path: "/search", priority: "0.5", changefreq: "monthly" },
   { path: "/shop/cosmetic-bags", priority: "0.85", changefreq: "weekly" },
   { path: "/pages/about-us", priority: "0.75", changefreq: "monthly" },
   { path: "/pages/contact", priority: "0.7", changefreq: "monthly" },
@@ -30,7 +29,14 @@ const STATIC_ROUTES = [
   { path: "/pages/lay-n-go-patents", priority: "0.45", changefreq: "yearly" },
   { path: "/pages/business-license-certification", priority: "0.35", changefreq: "yearly" },
   { path: "/pages/small-businesses", priority: "0.4", changefreq: "yearly" },
-  { path: "/pages/contact#wholesale", priority: "0.45", changefreq: "yearly" },
+  // Press sub-pages: keep in step with PRESS_CATEGORY_META and PRESS_YEAR_RANGES (checked by src/lib/seoRoutes.test.ts).
+  { path: "/pages/press/category/travel-lifestyle", priority: "0.4", changefreq: "yearly" },
+  { path: "/pages/press/category/gifts-roundups", priority: "0.4", changefreq: "yearly" },
+  { path: "/pages/press/category/business-entrepreneurship", priority: "0.4", changefreq: "yearly" },
+  { path: "/pages/press/2017-2018", priority: "0.3", changefreq: "yearly" },
+  { path: "/pages/press/2015-2016", priority: "0.3", changefreq: "yearly" },
+  { path: "/pages/press/2013-2014", priority: "0.3", changefreq: "yearly" },
+  { path: "/pages/press/2011-2012", priority: "0.3", changefreq: "yearly" },
 ];
 
 async function shopifyQuery(query, variables = {}) {
@@ -76,7 +82,7 @@ async function fetchAllProducts() {
 
 async function fetchAllCollections() {
   const data = await shopifyQuery(`
-    query { collections(first: 50) { edges { node { handle updatedAt } } } }
+    query { collections(first: 100) { edges { node { handle updatedAt } } } }
   `);
   return data.collections.edges.map((e) => e.node);
 }

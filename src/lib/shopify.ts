@@ -36,6 +36,8 @@ export interface ShopifyProduct {
             currencyCode: string;
           };
           availableForSale: boolean;
+          sku?: string | null;
+          barcode?: string | null;
           image: { url: string; altText: string | null } | null;
           selectedOptions: Array<{
             name: string;
@@ -116,6 +118,8 @@ const STOREFRONT_QUERY = `
                   currencyCode
                 }
                 availableForSale
+                sku
+                barcode
                 image {
                   url
                   altText
@@ -170,6 +174,8 @@ const PRODUCT_BY_HANDLE_QUERY = `
               currencyCode
             }
             availableForSale
+            sku
+            barcode
             image {
               url
               altText
@@ -235,6 +241,8 @@ const PRODUCT_LIST_FIELDS = `
           currencyCode
         }
         availableForSale
+        sku
+        barcode
         image {
           url
           altText

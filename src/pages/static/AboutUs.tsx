@@ -658,7 +658,7 @@ const AboutUs = () => {
           )}
         >
           <div className="not-prose">
-            
+            <h1 className="sr-only">About Lay-n-Go</h1>
             {CHAPTERS.map((chapter) => {
               const section = (
                 <StoryChapterSection
