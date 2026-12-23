@@ -13,13 +13,14 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 import { ChevronRight, Home } from "lucide-react";
+import cosmo22Asset from "@/assets/cosmo-22-deluxe-open.png.asset.json";
 
 const COLLECTION_HANDLE = "cosmetic-bags";
 
 const COSMO_V2_ASSET_V = "7";
 const IMG_16 = `/cosmetic-bags-v2/cosmo-16.png?v=${COSMO_V2_ASSET_V}`;
 const IMG_20 = `/cosmetic-bags-v2/cosmo-20.png?v=${COSMO_V2_ASSET_V}`;
-const IMG_22 = `/cosmetic-bags-v2/cosmo-22.png?v=${COSMO_V2_ASSET_V}`;
+const IMG_22 = cosmo22Asset.url;
 
 /** Largest disk (22″); 16″ and 20″ derive from 16:20:22. */
 const COSMO_CIRCLE_BASE_REM = 19.75;
