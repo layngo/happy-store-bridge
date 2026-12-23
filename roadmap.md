@@ -18,4 +18,8 @@
 - [x] Product pages: Product data with real SKU and GTIN where Shopify has a barcode; visible "Product details" section.
 - [ ] Materials for the play mats and Traveler, and Defender Tactical size detail: waiting on the owner.
 - [ ] Barcodes for 7 Cosmo (20") variants: waiting on the owner (add in Shopify).
-- [ ] Blog posts, Article data and product links: no blog exists; waiting on the owner for posts.
+
+# Blog
+- [x] Add /blog and /blog/{slug}, shared article content, Article data, product links and sitemap entries.
+- [x] Verify readable generated HTML and desktop/phone pages without changing tracking or checkout; article checks used isolated test-only content, not published posts.
+- [ ] Publish the first article exactly as supplied: waiting on the owner for text.

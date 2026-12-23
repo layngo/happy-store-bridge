@@ -3,7 +3,7 @@
  * Generates public/sitemap.xml from Shopify Storefront API + static routes.
  * Run before build: npm run generate:sitemap
  */
-import { writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 
@@ -18,6 +18,7 @@ const TOKEN = "2c8a6550838731f6030da2127100d9c9";
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/collections", priority: "0.9", changefreq: "weekly" },
+  { path: "/blog", priority: "0.65", changefreq: "weekly" },
   { path: "/shop/cosmetic-bags", priority: "0.85", changefreq: "weekly" },
   { path: "/pages/about-us", priority: "0.75", changefreq: "monthly" },
   { path: "/pages/contact", priority: "0.7", changefreq: "monthly" },
@@ -100,6 +101,12 @@ async function main() {
 
   const entries = [
     ...STATIC_ROUTES.map((r) => urlEntry(r.path, r)),
+    ...JSON.parse(readFileSync(join(ROOT, "src/lib/blogPosts.json"), "utf8")).map((post) => {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) throw new Error("Invalid blog slug");
+      return urlEntry(`/blog/${post.slug}`, {
+        priority: "0.65", changefreq: "monthly", lastmod: post.dateModified ?? post.datePublished,
+      });
+    }),
     ...collections
       .filter((c) => !["frontpage", "homepage"].includes(c.handle))
       .map((c) =>

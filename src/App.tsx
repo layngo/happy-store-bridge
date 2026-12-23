@@ -39,6 +39,8 @@ import CosmoArrowPlayground from "./pages/CosmoArrowPlayground.tsx";
 import CosmeticBagsV2 from "./pages/CosmeticBagsV2.tsx";
 import MilitaryFirstResponder from "./pages/MilitaryFirstResponder.tsx";
 import Cart from "./pages/Cart.tsx";
+import Blog from "./pages/Blog.tsx";
+import BlogPost from "./pages/BlogPost.tsx";
 
 const queryClient = new QueryClient();
 
@@ -60,6 +62,8 @@ const AppContent = () => {
         <Route path="/" element={<Index />} />
         <Route path="/search" element={<Search />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
 
         <Route path="/collections/:collectionHandle/products/:productHandle" element={<ProductDetail />} />
         <Route

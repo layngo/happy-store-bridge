@@ -13,6 +13,7 @@ import { join, resolve } from "path";
 
 const SITE_URL = "https://layngo.com";
 const SITE_NAME = "Lay-n-Go";
+const MAX_PRERENDER_PAGES = 5000;
 const SHOPIFY_URL = "https://layngo-new.myshopify.com/api/2026-10/graphql.json";
 const TOKEN = "2c8a6550838731f6030da2127100d9c9";
 
@@ -206,7 +207,7 @@ export function prerenderHeadPlugin(): Plugin {
         resolve: { alias: { "@": join(root, "src") } },
       });
       /* eslint-disable @typescript-eslint/no-explicit-any */
-      let seo: any, staticSeo: any, faqs: any, details: any, pressLayout: any, pressMeta: any;
+      let seo: any, staticSeo: any, faqs: any, details: any, pressLayout: any, pressMeta: any, blog: any;
       /* eslint-enable @typescript-eslint/no-explicit-any */
       try {
         seo = await server.ssrLoadModule("/src/lib/siteSeo.ts");
@@ -215,6 +216,7 @@ export function prerenderHeadPlugin(): Plugin {
         details = await server.ssrLoadModule("/src/lib/productDetails.ts");
         pressLayout = await server.ssrLoadModule("/src/lib/pressArchiveLayout.ts");
         pressMeta = await server.ssrLoadModule("/src/lib/pressCategoryMeta.ts");
+        blog = await server.ssrLoadModule("/src/lib/blog.ts");
       } finally {
         await server.close();
       }
@@ -237,6 +239,7 @@ export function prerenderHeadPlugin(): Plugin {
         ...collections.map((c) => link(`/collections/${c.handle}`, c.title)),
         ...products.map((p) => link(`/product/${p.handle}`, p.title)),
         link("/pages/about-us", "About Us"),
+        link("/blog", "Blog"),
         link("/pages/press", "Press"),
         link("/pages/contact", "Contact"),
         link("/policies/shipping-policy", "Shipping Policy"),
@@ -246,6 +249,22 @@ export function prerenderHeadPlugin(): Plugin {
 
       const template = readFileSync(join(outDir, "index.html"), "utf8");
       const pages = new Map<string, Page>();
+
+      pages.set("/blog", {
+        title: blog.BLOG_TITLE,
+        description: blog.BLOG_DESCRIPTION,
+        jsonLd: [...site, seo.itemListJsonLd(blog.BLOG_TITLE, blog.BLOG_POSTS.map((post: { slug: string; title: string }) => ({
+          name: post.title, url: blog.blogPostPath(post),
+        })))],
+        body: withNav(blog.blogIndexHtml()),
+      });
+      for (const post of blog.BLOG_POSTS) {
+        pages.set(blog.blogPostPath(post), {
+          title: post.title, description: post.metaDescription, ogType: "article",
+          image: blog.blogPostImage(post), jsonLd: [...site, blog.articleJsonLd(post)],
+          body: withNav(blog.blogPostHtml(post)),
+        });
+      }
 
       // Home (also what unknown addresses fall back to).
       const homeFaqs = seo.HOME_FAQS as { question: string; answer: string }[];
@@ -403,6 +422,7 @@ export function prerenderHeadPlugin(): Plugin {
         pages.set(`/products/${p.handle}`, { ...page, canonicalPath: path });
       }
 
+      if (pages.size > MAX_PRERENDER_PAGES) throw new Error(`[prerender-head] ${pages.size} pages exceeds the ${MAX_PRERENDER_PAGES} page safety cap`);
       for (const [path, page] of pages) {
         const dir = join(outDir, path);
         mkdirSync(dir, { recursive: true });

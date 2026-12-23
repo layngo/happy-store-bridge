@@ -20,6 +20,7 @@ export const footerInfoLinks = [
   { to: "/pages/lay-n-go-patents", label: "Lay-n-Go Patents" },
   { to: "/pages/contact", label: "Contact" },
   { to: "/pages/about-us", label: "About Us" },
+  { to: "/blog", label: "Blog" },
 ] as const;
 
 export const socialLinks = [
