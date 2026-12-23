@@ -1,4 +1,3 @@
-import { productPhoto } from "@/lib/productPhoto";
 import { useEffect, useId, useState } from "react";
 import { CosmoPdpDemoVideos } from "@/components/CosmoPdpDemoVideos";
 import { readCosmoStoryArrowPath } from "@/data/cosmoPdpStoryArrows";
@@ -140,7 +139,7 @@ function RippleLipImage({
         </filter>
       </svg>
       <img
-        src={productPhoto(src)}
+        src={src}
         alt={alt}
         className={className}
         loading={loading}

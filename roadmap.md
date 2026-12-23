@@ -23,7 +23,3 @@
 - [x] Add /blog and /blog/{slug}, shared article content, Article data, product links and sitemap entries.
 - [x] Verify readable generated HTML and desktop/phone pages without changing tracking or checkout; article checks used isolated test-only content, not published posts.
 - [ ] Publish the first article exactly as supplied: waiting on the owner for text.
-
-# Product-photo branding
-- [x] Selectively soften outside brand labels in product-page photos, preserving bag detail and Lay-n-Go logos.
-- [x] Verify edited photos on desktop and phone; leave customer reviews, tracking and checkout untouched.

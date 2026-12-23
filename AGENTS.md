@@ -9,5 +9,3 @@
 - Flash deal gift item is chosen by ACTIVE_FLASH_DEAL in src/lib/flashDeal.ts (configs in FLASH_DEALS); switch deals there so all bar/popup/cart copy follows, since the owner swaps promos back and forth.
 - Apply and verify flash-gift codes through flashDealDiscount on claim and before either checkout entry; preserve other codes, remove rejected titles and require Shopify's code or automatic gift-line allocation to cover one unit so local FREE labels cannot authorize a charged checkout.
 - Cart addItem returns Shopify-confirmed success; all callers must gate confirmations and add-to-cart tracking on it to avoid claiming rejected or expired-cart additions succeeded.
-
-- Product-photo branding edits are display-only CDN replacements resolved by src/lib/productPhoto.ts in product image renderers; never apply that resolver to customer reviews or mutate catalog/cart data.

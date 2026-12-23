@@ -1,4 +1,3 @@
-import { productPhoto } from "@/lib/productPhoto";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useParams, Link, useLocation } from "react-router-dom";
 import { sanitizeProductDescription } from "@/lib/sanitizeProductHtml";
@@ -865,31 +864,31 @@ const ProductDetail = () => {
 
   const mainHeroImage: ReactNode = cosmoMiniHeroUrl ? (
     <img
-      src={productPhoto(cosmoMiniHeroUrl)}
+      src={cosmoMiniHeroUrl}
       alt={product.title}
       className="h-full w-full max-h-full object-contain p-6"
     />
   ) : isCosmo22Product(product.handle) && cosmo22HeroUrls.length > 0 ? (
     <img
-      src={productPhoto(cosmo22HeroUrls[Math.min(cosmo22GalleryIndex, cosmo22HeroUrls.length - 1)])}
+      src={cosmo22HeroUrls[Math.min(cosmo22GalleryIndex, cosmo22HeroUrls.length - 1)]}
       alt={product.title}
       className="h-full w-full max-h-full object-contain"
     />
   ) : isCosmo20Product(product.handle) && cosmo20HeroUrls.length > 0 ? (
     <img
-      src={productPhoto(cosmo20HeroUrls[Math.min(cosmo20GalleryIndex, cosmo20HeroUrls.length - 1)])}
+      src={cosmo20HeroUrls[Math.min(cosmo20GalleryIndex, cosmo20HeroUrls.length - 1)]}
       alt={product.title}
       className="h-full w-full max-h-full object-contain"
     />
   ) : isNailspa18Product(product.handle) && nailspa18HeroUrls.length > 0 ? (
     <img
-      src={productPhoto(nailspa18HeroUrls[Math.min(nailspa18GalleryIndex, nailspa18HeroUrls.length - 1)])}
+      src={nailspa18HeroUrls[Math.min(nailspa18GalleryIndex, nailspa18HeroUrls.length - 1)]}
       alt={product.title}
       className={cn("h-full w-full", NAILSPA_PRODUCT_IMAGE_CLASS)}
     />
   ) : isLayNGoPlayMatProduct(product.handle) && orderedImages[selectedImage]?.node ? (
     <img
-      src={productPhoto(orderedImages[selectedImage].node.url)}
+      src={orderedImages[selectedImage].node.url}
       alt={orderedImages[selectedImage].node.altText || product.title}
       className={cn(
         "h-full w-full max-h-full object-contain",
@@ -902,7 +901,7 @@ const ProductDetail = () => {
     />
   ) : orderedImages[selectedImage]?.node ? (
     <img
-      src={productPhoto(orderedImages[selectedImage].node.url)}
+      src={orderedImages[selectedImage].node.url}
       alt={orderedImages[selectedImage].node.altText || product.title}
       className="h-full w-full object-cover"
     />
@@ -925,7 +924,7 @@ const ProductDetail = () => {
                 i === cosmo20GalleryIndex ? "ring-2 ring-primary ring-offset-2 ring-offset-white" : "ring-0",
               )}
             >
-              <img src={productPhoto(url)} alt={`${product.title}: photo ${i + 1}`} className="max-h-full max-w-full object-contain" />
+              <img src={url} alt={`${product.title}: photo ${i + 1}`} className="max-h-full max-w-full object-contain" />
             </button>
           ))}
         </div>
@@ -943,7 +942,7 @@ const ProductDetail = () => {
                 i === nailspa18GalleryIndex ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : "ring-0",
               )}
             >
-              <img src={productPhoto(url)} alt={`${product.title}: photo ${i + 1}`} className={NAILSPA_PRODUCT_IMAGE_CLASS} />
+              <img src={url} alt={`${product.title}: photo ${i + 1}`} className={NAILSPA_PRODUCT_IMAGE_CLASS} />
             </button>
           ))}
         </div>
@@ -983,7 +982,7 @@ const ProductDetail = () => {
               )}
             >
               <img
-                src={productPhoto(img.node.url)}
+                src={img.node.url}
                 alt={img.node.altText || ""}
                 className={isCosmoPdp ? "max-h-full max-w-full object-contain" : "h-full w-full object-cover"}
               />
@@ -1712,7 +1711,7 @@ const ProductDetail = () => {
           {stickyConfirmPreviewUrl ? (
             <div className="mx-auto flex w-full max-w-[220px] justify-center sm:max-w-[260px]">
               <img
-                src={productPhoto(stickyConfirmPreviewUrl)}
+                src={stickyConfirmPreviewUrl}
                 alt={`${product.title} color preview`}
                 className="h-auto max-h-[min(42vh,280px)] w-full object-contain"
                 loading="eager"
