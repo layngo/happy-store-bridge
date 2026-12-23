@@ -34,7 +34,8 @@ export const CHAT_PRODUCTS = {
     title: 'Lay-n-Go Cosmo Deluxe 22"',
     subtitle: "Extra room · Cosmetic bag",
     href: "/product/lay-n-go-cosmo-deluxe-22",
-    image: "/cosmetic-bags-v2/cosmo-22.png",
+    // Same photo as src/assets/cosmo-22-deluxe-open.png.asset.json (plain URL: this file also loads in the dev server config).
+    image: "/__l5e/assets-v1/2a8c5be0-b780-4769-b1e5-42d6ce13259b/cosmo-22-deluxe-open.png",
   },
   traveler20: {
     title: 'Lay-n-Go Traveler 20"',

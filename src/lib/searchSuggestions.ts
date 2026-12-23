@@ -1,3 +1,5 @@
+import cosmo22Asset from "@/assets/cosmo-22-deluxe-open.png.asset.json";
+
 export type SearchSuggestion = {
   title: string;
   subtitle: string;
@@ -19,7 +21,7 @@ export const SEARCH_CATALOG: readonly SearchSuggestion[] = [
     title: 'Lay-n-Go Cosmo Deluxe 22"',
     subtitle: "Roomier cosmetic bag",
     href: "/product/lay-n-go-cosmo-deluxe-22",
-    image: "/cosmetic-bags-v2/cosmo-22.png",
+    image: cosmo22Asset.url,
     keywords: ["cosmo", "deluxe", "cosmetic", "makeup", "beauty", "22", "large cosmetic"],
   },
   {
