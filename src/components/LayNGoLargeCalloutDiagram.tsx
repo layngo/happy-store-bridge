@@ -1,3 +1,4 @@
+import { productPhoto } from "@/lib/productPhoto";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -709,7 +710,7 @@ function DefenderHeroCalloutThumb({
     <div className={cn(DEFENDER_CALLOUT_THUMB_FRAME, CALLOUT_THUMB_SHADOW)}>
       <div className={CALLOUT_THUMB_INNER_CLIP}>
         <img
-          src={src}
+          src={productPhoto(src)}
           alt={alt}
           className={cn("absolute inset-0 h-full w-full", imageClassName)}
           loading="lazy"
@@ -885,7 +886,7 @@ function DefenderMobileCallout({
       <div className={cn("aspect-square h-32 w-32 shrink-0", CALLOUT_THUMB_SHADOW)}>
         <div className={CALLOUT_THUMB_INNER_CLIP}>
           <img
-            src={thumbSrc}
+            src={productPhoto(thumbSrc)}
             alt={thumbAlt}
             className={cn("h-full w-full", thumbClassName)}
             loading="lazy"
@@ -965,7 +966,7 @@ function EditableDefenderCalloutStage({
         )}
       >
       <img
-        src={heroSrc}
+        src={productPhoto(heroSrc)}
         alt={heroAlt}
         className={cn("block h-auto w-full object-contain mix-blend-multiply")}
         width={vb.w}
@@ -1100,7 +1101,7 @@ function FloatingCallout({
     >
       <div className={CALLOUT_THUMB_INNER_CLIP}>
         <img
-          src={thumbSrc}
+          src={productPhoto(thumbSrc)}
           alt={thumbAlt}
           className={cn(
             "h-full w-full object-cover object-center",
@@ -1499,7 +1500,7 @@ export function LayNGoLargeCalloutDiagram({ variant = "large-60" }: LayNGoLargeC
           {/* Mobile: stacked hero, diameter, and callout thumbs (matches Large / Traveler diagrams) */}
           <div className="flex flex-col items-center gap-3 pb-6 md:hidden">
             <img
-              src={config.heroSrc}
+              src={productPhoto(config.heroSrc)}
               alt={config.heroAlt}
               className={cn("w-full object-contain mix-blend-multiply", config.mobileHeroMaxClass)}
               loading="lazy"
@@ -1560,7 +1561,7 @@ export function LayNGoLargeCalloutDiagram({ variant = "large-60" }: LayNGoLargeC
             <div className={cn("aspect-square h-32 w-32 shrink-0", CALLOUT_THUMB_SHADOW)}>
               <div className={CALLOUT_THUMB_INNER_CLIP}>
                 <img
-                  src={config.handleCalloutSrc}
+                  src={productPhoto(config.handleCalloutSrc)}
                   alt={CALLOUT_META.handle.imageAlt}
                   className={cn(
                     "h-full w-full object-cover object-center",
@@ -1575,7 +1576,7 @@ export function LayNGoLargeCalloutDiagram({ variant = "large-60" }: LayNGoLargeC
           </div>
         ) : null}
         <img
-          src={config.heroSrc}
+          src={productPhoto(config.heroSrc)}
           alt={config.heroAlt}
           className={cn(
             "w-full object-contain",
@@ -1846,7 +1847,7 @@ export function LayNGoLargeCalloutDiagram({ variant = "large-60" }: LayNGoLargeC
             )}
           >
             <img
-              src={config.heroSrc}
+              src={productPhoto(config.heroSrc)}
               alt={config.heroAlt}
               className={cn(
                 "relative z-10 w-full object-contain",

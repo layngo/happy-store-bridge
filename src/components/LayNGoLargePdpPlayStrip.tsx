@@ -1,3 +1,4 @@
+import { productPhoto } from "@/lib/productPhoto";
 import { cn } from "@/lib/utils";
 import { DefenderHeroVideo } from "@/components/DefenderHeroVideo";
 import { LAY_NGO_LIFESTYLE_PRODUCT_IMAGE_CLASS } from "@/lib/layNGoPlayMat";
@@ -133,14 +134,14 @@ function DefenderFlankStrip({
       >
         <div className="relative w-screen min-h-0 overflow-visible">
           <img
-            src={leftSrc}
+            src={productPhoto(leftSrc)}
             alt={leftAlt}
             className={cn(liteFlankSize, "object-left")}
             loading="lazy"
             decoding="async"
           />
           <img
-            src={rightSrc}
+            src={productPhoto(rightSrc)}
             alt={rightAlt}
             className={cn(
               liteFlankSizeRight,
@@ -167,7 +168,7 @@ function DefenderFlankStrip({
             )}
           >
             <img
-              src={leftSrc}
+              src={productPhoto(leftSrc)}
               alt={leftAlt}
               className="block h-auto w-full max-w-none origin-bottom-left -translate-x-1/2 object-contain object-left"
               loading="lazy"
@@ -181,7 +182,7 @@ function DefenderFlankStrip({
             )}
           >
             <img
-              src={rightSrc}
+              src={productPhoto(rightSrc)}
               alt={rightAlt}
               className={cn(
                 "block h-auto max-w-none object-contain object-right",
@@ -209,23 +210,23 @@ function DefenderFlankStrip({
         {flankUncrop ? (
           <>
             <div className={flankContainCell}>
-              <img src={leftSrc} alt={leftAlt} className={flankContainImg} loading="lazy" decoding="async" />
+              <img src={productPhoto(leftSrc)} alt={leftAlt} className={flankContainImg} loading="lazy" decoding="async" />
             </div>
             <div className={flankContainCell}>
-              <img src={rightSrc} alt={rightAlt} className={flankContainImgRight} loading="lazy" decoding="async" />
+              <img src={productPhoto(rightSrc)} alt={rightAlt} className={flankContainImgRight} loading="lazy" decoding="async" />
             </div>
           </>
         ) : (
           <>
             <img
-              src={leftSrc}
+              src={productPhoto(leftSrc)}
               alt={leftAlt}
               className={cn(flankCoverClass, "object-left")}
               loading="lazy"
               decoding="async"
             />
             <img
-              src={rightSrc}
+              src={productPhoto(rightSrc)}
               alt={rightAlt}
               className={cn(flankCoverClass, "object-right")}
               loading="lazy"
@@ -253,7 +254,7 @@ function TravelerCalloutThumb({
     <div className={cn(travelerCalloutThumbFrame, CALLOUT_THUMB_SHADOW)}>
       <div className={CALLOUT_THUMB_INNER_CLIP}>
         <img
-          src={src}
+          src={productPhoto(src)}
           alt={alt}
           className={cn("absolute inset-0 h-full w-full", imageClassName)}
           loading="lazy"
@@ -354,7 +355,7 @@ function TravelerMobileCallout({
       <div className={cn("aspect-square h-32 w-32 shrink-0", CALLOUT_THUMB_SHADOW)}>
         <div className={CALLOUT_THUMB_INNER_CLIP}>
           <img
-            src={src}
+            src={productPhoto(src)}
             alt={alt}
             className={cn("h-full w-full object-cover object-center", imageClassName)}
             loading="lazy"
@@ -377,7 +378,7 @@ function TravelerDetailCalloutSection() {
       <div className="flex flex-col items-center gap-2 pb-8 md:hidden">
         <div className={TRAVELER_STAGE_CLASS}>
           <img
-            src={TRAVELER_CALLOUT_MAIN}
+            src={productPhoto(TRAVELER_CALLOUT_MAIN)}
             alt="Lay-n-Go Traveler opened flat with travel essentials organized inside"
             className={TRAVELER_MOBILE_HERO_CLASS}
             width={vbW}
@@ -402,7 +403,7 @@ function TravelerDetailCalloutSection() {
       <div className="mx-auto hidden w-full max-w-4xl md:block">
         <div className="relative overflow-visible">
           <img
-            src={TRAVELER_CALLOUT_MAIN}
+            src={productPhoto(TRAVELER_CALLOUT_MAIN)}
             alt="Lay-n-Go Traveler opened flat with travel essentials organized inside"
             className="block h-auto w-full object-contain"
             width={vbW}
@@ -525,7 +526,7 @@ function LifestyleMobileStoryImage({
   return (
     <figure className="relative mx-auto w-full max-w-[min(100%,42rem)]">
       <img
-        src={src}
+        src={productPhoto(src)}
         alt={alt}
         className={cn("block w-full object-contain", productImageClass, imgClassName)}
         loading="lazy"
@@ -767,7 +768,7 @@ export function LayNGoLargePdpPlayStrip({
                 className="pointer-events-none absolute inset-0 h-full w-full"
               />
               <img
-                src={headlineImageSrc}
+                src={productPhoto(headlineImageSrc)}
                 alt="Lay-n-Go Traveler product hero"
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 transition-[opacity,transform] duration-700 ease-out lg:group-hover:opacity-100 lg:group-hover:scale-[1.02]"
                 loading="lazy"
@@ -777,7 +778,7 @@ export function LayNGoLargePdpPlayStrip({
             </div>
           ) : (
             <img
-              src={headlineImageSrc}
+              src={productPhoto(headlineImageSrc)}
               alt="Lay-n-Go product hero image"
               className={cn(
                 "block h-auto w-full max-w-full object-contain",
@@ -829,7 +830,7 @@ export function LayNGoLargePdpPlayStrip({
                 >
                   <div className={threeStepImageColClassName}>
                     <img
-                      src={threeStepFeatures[0].src}
+                      src={productPhoto(threeStepFeatures[0].src)}
                       alt={threeStepFeatures[0].alt}
                       className={threeStepImageClassName}
                       loading="lazy"
@@ -841,7 +842,7 @@ export function LayNGoLargePdpPlayStrip({
 
                   <div className={threeStepImageColClassName}>
                     <img
-                      src={threeStepFeatures[1].src}
+                      src={productPhoto(threeStepFeatures[1].src)}
                       alt={threeStepFeatures[1].alt}
                       className={threeStepImageClassName}
                       loading="lazy"
@@ -853,7 +854,7 @@ export function LayNGoLargePdpPlayStrip({
 
                   <div className={threeStepImageColClassName}>
                     <img
-                      src={threeStepFeatures[2].src}
+                      src={productPhoto(threeStepFeatures[2].src)}
                       alt={threeStepFeatures[2].alt}
                       className={threeStepImageClassName}
                       loading="lazy"

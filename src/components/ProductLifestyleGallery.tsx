@@ -1,3 +1,4 @@
+import { productPhoto } from "@/lib/productPhoto";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -120,7 +121,7 @@ export function ProductLifestyleGallery({
                   )}
                 >
                   <img
-                    src={item.src}
+                    src={productPhoto(item.src)}
                     alt={item.alt}
                     className="h-full w-full object-contain object-center"
                     loading={i === 0 ? "eager" : "lazy"}
@@ -174,7 +175,7 @@ export function ProductLifestyleGallery({
                   : "border-border/60 opacity-90 hover:border-border hover:opacity-100",
               )}
             >
-              <img src={item.src} alt={item.alt} className="h-full w-full object-contain" draggable={false} />
+              <img src={productPhoto(item.src)} alt={item.alt} className="h-full w-full object-contain" draggable={false} />
             </button>
           ))}
         </div>

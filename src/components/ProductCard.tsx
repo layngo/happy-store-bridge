@@ -1,3 +1,4 @@
+import { productPhoto } from "@/lib/productPhoto";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -237,13 +238,13 @@ export const ProductCard = ({ product, variant = "default", listName }: ProductC
             {defaultImage ? (
               <>
                 <img
-                  src={defaultImage.url}
+                  src={productPhoto(defaultImage.url)}
                   alt={defaultImage.altText || node.title}
                   className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 group-hover:opacity-0"
                   loading="lazy"
                 />
                 <img
-                  src={hoverImage?.url ?? defaultImage.url}
+                  src={productPhoto(hoverImage?.url ?? defaultImage.url)}
                   alt={hoverImage?.altText || node.title}
                   className="absolute inset-0 h-full w-full object-cover opacity-0 transition-[opacity,transform] duration-700 group-hover:opacity-100 group-hover:scale-105"
                   loading="lazy"
@@ -279,7 +280,7 @@ export const ProductCard = ({ product, variant = "default", listName }: ProductC
       >
         {displayImage ? (
           <img
-            src={displayImage.url}
+            src={productPhoto(displayImage.url)}
             alt={displayImage.altText || node.title}
             className={cn(
               "h-full w-full transition-transform duration-500 group-hover:scale-[1.02]",
