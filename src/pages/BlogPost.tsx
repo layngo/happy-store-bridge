@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PageSeo } from "@/components/PageSeo";
-import { BLOG_POSTS, articleJsonLd, blogPostImage, blogPostPath } from "@/lib/blog";
+import { BLOG_POSTS, articleJsonLd, blogArticleHtml, blogPostImage, blogPostPath } from "@/lib/blog";
 import NotFound from "./NotFound";
 
 export default function BlogPost() {
@@ -20,7 +20,7 @@ export default function BlogPost() {
         <article className="mt-8">
           <h1 className="font-heading text-3xl md:text-4xl font-bold mb-8 break-words">{post.title}</h1>
           {post.image && <img src={post.image} alt="" className="w-full h-auto mb-8" />}
-          <div className="whitespace-pre-wrap break-words leading-relaxed">{post.text}</div>
+          <div className="break-words leading-relaxed" dangerouslySetInnerHTML={{ __html: blogArticleHtml(post) }} />
         </article>
         <section aria-label="Related products" className="mt-12 border-t border-border pt-8">
           <h2 className="font-heading text-2xl font-semibold mb-4">Related products</h2>

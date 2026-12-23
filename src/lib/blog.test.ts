@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { articleJsonLd, blogPostHtml, blogPostPath, validateBlogPosts, type BlogPost } from "./blog";
+import { articleJsonLd, blogArticleHtml, blogPostHtml, blogPostPath, validateBlogPosts, type BlogPost } from "./blog";
 
 // Test-only article: never included in the published content source.
 const post: BlogPost = {
@@ -11,6 +11,17 @@ const post: BlogPost = {
 };
 
 describe("blog publishing rules", () => {
+  it("formats approved text without rewriting it and makes product and source links clickable", () => {
+    const markdown: BlogPost = { ...post, format: "markdown", text: '**Quick answers**\n\nTry [Cosmo](/product/lay-n-go-cosmo-20).\n\nRead [TSA](https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule).\n\n<script>alert(1)</script>\n\n[Unsafe](javascript:alert(1))' };
+    const html = document.createElement("div");
+    html.innerHTML = blogArticleHtml(markdown);
+    expect(html.querySelector("h2")?.textContent).toBe("Quick answers");
+    expect(html.querySelector("a")?.getAttribute("href")).toBe("/product/lay-n-go-cosmo-20");
+    expect(html.querySelector('a[href^="https://www.tsa.gov"]')).not.toBeNull();
+    expect(html.querySelector("script")).toBeNull();
+    expect(html.querySelector('a[href^="javascript:"]')).toBeNull();
+    expect(articleJsonLd(markdown).articleBody).toBe(markdown.text);
+  });
   it("preserves every supplied character in article text and structured data", () => {
     const [validated] = validateBlogPosts([post]);
     const html = document.createElement("div");

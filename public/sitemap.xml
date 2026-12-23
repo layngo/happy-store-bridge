@@ -63,6 +63,9 @@
   <url><loc>https://layngo.com/pages/press/2011-2012</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority></url>
+  <url><loc>https://layngo.com/blog/can-you-bring-makeup-in-a-carry-on</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority></url>
   <url><loc>https://layngo.com/collections/cosmetic-bags</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>

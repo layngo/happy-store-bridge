@@ -22,4 +22,5 @@
 # Blog
 - [x] Add /blog and /blog/{slug}, shared article content, Article data, product links and sitemap entries.
 - [x] Verify readable generated HTML and desktop/phone pages without changing tracking or checkout; article checks used isolated test-only content, not published posts.
-- [ ] Publish the first article exactly as supplied: waiting on the owner for text.
+- [x] Add the approved carry-on makeup article verbatim, verify its page and generated search-readable HTML.
+- [x] Develop the next Cosmo and Play article drafts; new articles wait for owner approval.
