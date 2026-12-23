@@ -119,7 +119,8 @@ export function SubmitReviewDialog({ productHandle, onReviewSubmitted }: SubmitR
         <div className="max-h-[min(70vh,34rem)] overflow-y-auto px-6 pb-8 pt-8 sm:px-8 sm:pb-9 sm:pt-9">
           <DialogTitle className="brand-display text-lg text-foreground">Write a review</DialogTitle>
           <p className="brand-review-body mt-2 text-muted-foreground">
-            Share your experience with this product.
+            Anyone can share their experience with this product. No sign-in required.
+            Reviews are submitted for approval before publication.
           </p>
 
           <div className="mt-6 space-y-6">
